@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15293e"/>
+      <stop offset="55%" stop-color="#395a77"/>
+      <stop offset="100%" stop-color="#9bb0bf"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="44%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#f7c759" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#f7c759" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f7c759" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8e6" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#efbf04" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b1316" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+  <path d="M0,576 L224.00000000000003,396 L416,468 L688,198 L864,324 L1072,234 L1344,414 L1600,342 L1600,900 L0,900 Z" fill="#2a3e54"/>
+  <path d="M688,198 L576,378 L688,333 L768,387 L864,324 Z" fill="url(#snowG)"/>
+  <path d="M1072,234 L976,378 L1072,342 L1168,396 L1232,351 Z" fill="url(#snowG)" opacity="0.88"/>
+  <path d="M0,648 L288,486.00000000000006 L560,585 L832,414 L1136,558 L1408,450 L1600,558 L1600,900 L0,900 Z" fill="#1d2d3d"/>
+  <path d="M832,414 L752,513 L832,486.00000000000006 L911.9999999999999,531 Z" fill="#fff8e6" opacity="0.65"/>
+  <path d="M0,738 Q400,648 800,720 T1600,684 L1600,900 L0,900 Z" fill="#131d26"/>
+  <rect y="522" width="1600" height="378" fill="url(#mist)"/>
+  <path d="M0,620 Q360,570 740,635 T1600,600 L1600,740 L0,740 Z" fill="#c8d5df" opacity="0.14"/>
+  <path d="M688,198 L610,390 L670,340 L725,410 L768,325 Z" fill="#fff6dd" opacity="0.88"/>
+  <path d="M0,828 Q560,774 1120,837 T1600,801 L1600,900 L0,900 Z" fill="#0b1316"/>
+</svg>

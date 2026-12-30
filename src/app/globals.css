@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+:root {
+  /* Himalaya Trekking Team Brand Palette (Option A: #0B3150 BG + #173560 Navy + #D98216 Amber + Crisp White Cards) */
+  --brand-bg: #0B3150;
+  --brand-navy: #173560;
+  --brand-navy-deep: #0f2647;
+  --brand-amber: #D98216;
+  --brand-amber-bright: #e89226;
+  --brand-amber-ink: #ffffff;
+
+  /* Mapped Design Tokens */
+  --gold: #D98216;
+  --gold-ink: #ffffff;
+  --gold-soft: rgba(217, 130, 22, 0.16);
+  --k0: #173560;
+  --k1: #0f2647;
+  --k2: #122c52;
+  --k3: #1e4378;
+  --kline: rgba(255, 255, 255, 0.15);
+  --w: #ffffff;
+  --wmute: rgba(255, 255, 255, 0.78);
+  --hero-bg: #173560;
+  --vr-bg: #173560;
+  --ft-bg: #173560;
+  --wa-green: #25d366;
+
+  /* Option A Surface & Card Tokens */
+  --bg: #0B3150;
+  --page: #0B3150;
+  --surface: #0B3150;
+  --card: #ffffff;
+  --chip: #edf4fb;
+  --chip-h: #ddebf8;
+  --line: #d4e2f0;
+  --ink: #173560;
+  --muted: #4b6584;
+  --t2head: #173560;
+  --t2ink: #2c4668;
+  --on-bg: #D98216;
+  --on-ink: #ffffff;
+
+  /* Mega-Menu Tokens */
+  --m0: #ffffff;
+  --m1: #f0f6fc;
+  --m2: #e2eef9;
+  --mink: #173560;
+  --mmute: #4b6584;
+  --mline: #d4e2f0;
+
+  /* Status & Availability Badges */
+  --ok: #0a7253;
+  --warn: #92400e;
+  --warn-fill: #D98216;
+  --err: #b3261e;
+  --info: #0260a5;
+  --teal: #0e7490;
+  --link: #0260a5;
+  --sx-av-bg: #e3f4ea;
+  --sx-av-fg: #1b6a41;
+  --sx-gu-bg: #c8ebd3;
+  --sx-gu-fg: #0f6236;
+  --sx-sf-bg: #fff1dc;
+  --sx-sf-fg: #8a3b07;
+  --sx-li-bg: #fde8e6;
+  --sx-li-fg: #a8261b;
+  --sx-so-bg: #eceef1;
+  --sx-so-fg: #4a5361;
+
+  --display: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0B3150;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: #0B3150;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+}
+
+/* Containers */
+.ace-wrap {
+  width: min(1280px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+.ace-wrap-1160 {
+  width: min(1160px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+.ace-wrap-880 {
+  width: min(880px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+/* Amber Eyebrow Bar */
+.ace-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f5b452;
+  margin: 0 0 12px 0;
+}
+
+.ace-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2.5px;
+  background-color: #D98216;
+  flex-shrink: 0;
+}
+
+.ace-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #D98216;
+  margin: 0 0 12px 0;
+}
+
+.ace-eyebrow-dark::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2.5px;
+  background-color: #D98216;
+  flex-shrink: 0;
+}
+
+/* Section Heading Scale */
+.ace-h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #173560;
+}
+
+.ace-h2-sm {
+  font-size: clamp(26px, 2.5vw, 32px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #173560;
+}
+
+.ace-h2-white {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ace-h2-sm-white {
+  font-size: clamp(26px, 2.5vw, 32px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Horizontal Snap Carousel */
+.ace-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 6px;
+}
+
+.ace-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Option A Crisp White Trip Card on #0260a5 / #173560 */
+.ace-trip-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  color: #173560;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -10px rgba(9, 24, 48, 0.35);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ace-trip-card:hover {
+  border-color: #D98216;
+  box-shadow: 0 18px 34px -10px rgba(9, 24, 48, 0.48);
+  transform: translateY(-2px);
+}
+
+.ace-trip-card:hover .ace-card-img {
+  transform: scale(1.03);
+}
+
+.ace-trip-card:hover .ace-card-go {
+  transform: translateX(4px);
+}
+
+.ace-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ace-card-go {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Circular Arrow Button on White Surfaces */
+.ace-rb {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid #c9d9eb;
+  background: #ffffff;
+  color: #173560;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.ace-rb:hover:not(:disabled) {
+  background: #D98216;
+  color: #ffffff;
+  border-color: #D98216;
+}
+
+/* Circular Arrow Button on #0260a5 / #173560 Blue Surfaces */
+.ace-rb-dark {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.ace-rb-dark:hover {
+  background: #D98216;
+  color: #ffffff;
+  border-color: #D98216;
+}
+
+/* Primary Amber CTA Button (#D98216) */
+.ace-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #D98216;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 24px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.ace-btn-gold:hover {
+  background-color: #e89226;
+}
+
+/* Outlined Navy Pill Button (on white cards) */
+.ace-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #173560;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 24px;
+  padding: 11px 24px;
+  border: 1.5px solid #173560;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ace-btn-line:hover {
+  background-color: #edf4fb;
+}
+
+/* Internal Page Crisp White Sheet Container (Option A on #0260a5) */
+.htt-sheet {
+  background-color: #ffffff;
+  color: #173560;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px -18px rgba(9, 24, 48, 0.42);
+}
+
+/* Infinite Association Marquee */
+@keyframes ace-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ace-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: ace-marquee 38s linear infinite;
+}
+
+.ace-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

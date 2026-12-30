@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#f4f1e8"/>
+  <g stroke="#ded9ca" stroke-width="1">
+    <path d="M0,90 H960 M0,180 H960 M0,270 H960 M0,360 H960 M0,450 H960 M160,0 V540 M320,0 V540 M480,0 V540 M640,0 V540 M800,0 V540"/>
+  </g>
+  <path d="M60,440 Q210,370 300,340 T490,260 T690,175 T850,115" fill="none" stroke="#d9d5c8" stroke-width="26" stroke-linecap="round"/>
+  <path d="M95,435 L195,380 L280,350 L365,305 L465,280 L570,225 L675,180 L775,140 L840,110" fill="none" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round"/>
+  <g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#16130a">
+    <circle cx="95" cy="435" r="8" fill="#efbf04" stroke="#141000" stroke-width="2"/><text x="65" y="468">Kathmandu (1,400m)</text>
+    <circle cx="195" cy="380" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="172" y="412">Lukla (2,860m)</text>
+    <circle cx="280" cy="350" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="245" y="334">Phakding (2,610m)</text>
+    <circle cx="365" cy="305" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="325" y="286">Namche (3,440m)</text>
+    <circle cx="465" cy="280" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="432" y="310">Tengboche (3,860m)</text>
+    <circle cx="570" cy="225" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="532" y="208">Dingboche (4,410m)</text>
+    <circle cx="675" cy="180" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><text x="642" y="212">Lobuche (4,910m)</text>
+    <circle cx="775" cy="140" r="8" fill="#0a7253" stroke="#fff" stroke-width="2"/><text x="720" y="122">EBC (5,364m)</text>
+    <circle cx="840" cy="110" r="9" fill="#efbf04" stroke="#141000" stroke-width="2"/><text x="755" y="88">Kala Patthar (5,555m)</text>
+  </g>
+  <rect x="24" y="24" width="320" height="64" rx="10" fill="#ffffff" stroke="#d9d5c8"/>
+  <text x="42" y="50" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#16130a">Everest Base Camp Trail Schematic</text>
+  <text x="42" y="72" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b675a">Sagarmatha National Park · Visual Route Placeholder</text>
+</svg>
