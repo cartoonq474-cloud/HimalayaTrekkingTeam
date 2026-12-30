@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronDown, Clock, Share2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BLOG_ARTICLES, type BlogArticle } from "@/data/blog";
+import { assetPath } from "@/lib/assets";
 
 export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const related = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
@@ -83,7 +84,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         {/* Full-Width Rounded Hero Image */}
         <div className="mb-12 overflow-hidden rounded-2xl bg-[#1a242c]">
           <img
-            src={article.image}
+            src={assetPath(article.image)}
             alt={article.title}
             className="aspect-[16/9] max-h-[500px] w-full object-cover"
           />
@@ -156,14 +157,14 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             {related.map((rel) => (
               <Link key={rel.slug} href={`/${rel.slug}/`} className="ace-trip-card group overflow-hidden">
                 <div className="aspect-[3/2] overflow-hidden bg-[#1a242c]">
-                  <img src={rel.image} alt={rel.title} className="ace-card-img h-full w-full object-cover" />
+                  <img src={assetPath(rel.image)} alt={rel.title} className="ace-card-img h-full w-full object-cover" />
                 </div>
                 <div className="p-4">
-                  <span className="text-[11.5px] font-semibold text-[#1d4ed8]">{rel.categoryName}</span>
-                  <h3 className="mt-1.5 text-[16px] font-bold leading-snug text-[var(--ink)]">
+                  <span className="text-[11.5px] font-semibold text-[#ffd28a]">{rel.categoryName}</span>
+                  <h3 className="mt-1.5 text-[16px] font-bold leading-snug text-white">
                     {rel.title}
                   </h3>
-                  <p className="mt-2 text-[12px] text-[var(--muted)]">
+                  <p className="mt-2 text-[12px] text-white/75">
                     {rel.date} · {rel.readTime}
                   </p>
                 </div>

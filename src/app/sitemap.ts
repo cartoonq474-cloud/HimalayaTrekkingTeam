@@ -4,6 +4,8 @@ import { ALL_TRIPS } from "@/data/trips";
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from "@/data/blog";
 import { ALL_COMPANY_PAGES, TEAM_MEMBERS } from "@/data/company";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.himalayatrekkingteam.com";
   const now = new Date();

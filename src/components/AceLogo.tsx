@@ -1,4 +1,5 @@
 import React from "react";
+import { assetPath } from "@/lib/assets";
 
 export function AceLogo({
   className = "h-[52px] w-auto",
@@ -9,7 +10,7 @@ export function AceLogo({
   return (
     <span className="inline-flex items-center rounded-xl bg-white px-2.5 py-1 shadow-xs">
       <img
-        src="/images/himalaya-trekking-team-logo.png"
+        src={assetPath("/images/himalaya-trekking-team-logo.png")}
         alt="Himalaya Trekking Team"
         className={`${className} object-contain`}
       />

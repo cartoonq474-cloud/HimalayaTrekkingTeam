@@ -55,9 +55,6 @@ export function ReviewsCarouselSection() {
   const [progress, setProgress] = useState(26);
   const railRef = useRef<HTMLDivElement>(null);
 
-  const activePlatformCfg =
-    PLATFORMS.find((p) => p.name === selectedPlatform) ?? PLATFORMS[0];
-
   const visibleReviews = useMemo(() => {
     const exact = REVIEWS_DATA.filter((r) => r.platform === selectedPlatform);
     const others = REVIEWS_DATA.filter((r) => r.platform !== selectedPlatform);
@@ -148,25 +145,25 @@ export function ReviewsCarouselSection() {
           })}
         </div>
 
-        {/* Reviews Horizontal Rail (Crisp White Cards) */}
+        {/* Reviews Horizontal Rail (#0260a5 Blue Cards) */}
         <div ref={railRef} onScroll={handleScroll} className="ace-rail mt-6">
           {visibleReviews.map((review, idx) => (
             <article
               key={review.id}
-              className="flex min-h-[246px] w-[352px] shrink-0 snap-start flex-col rounded-[20px] border border-white/20 bg-white p-5 text-[#173560] shadow-lg"
+              className="flex min-h-[246px] w-[352px] shrink-0 snap-start flex-col rounded-[20px] border border-white/20 bg-[#0260a5] p-5 text-white shadow-lg"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white ring-2 ring-white/25"
                   style={{ backgroundColor: AVATAR_COLORS[idx % AVATAR_COLORS.length] }}
                 >
                   {review.initials}
                 </span>
                 <div>
-                  <p className="text-[14px] font-bold leading-tight text-[#173560]">
+                  <p className="text-[14px] font-bold leading-tight text-white">
                     {review.author}
                   </p>
-                  <div className={`mt-1 flex items-center gap-0.5 ${activePlatformCfg.starColor}`}>
+                  <div className="mt-1 flex items-center gap-0.5 text-[#ffd28a]">
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <ExactReviewStarIcon key={i} className="h-4 w-4" />
                     ))}
@@ -174,10 +171,10 @@ export function ReviewsCarouselSection() {
                 </div>
               </div>
 
-              <h3 className="mt-4 text-[16px] font-bold leading-snug text-[#173560]">
+              <h3 className="mt-4 text-[16px] font-bold leading-snug text-white">
                 {review.title}
               </h3>
-              <p className="mt-2 line-clamp-4 text-[14px] leading-[1.6] text-[#2c4668]">
+              <p className="mt-2 line-clamp-4 text-[14px] leading-[1.6] text-white/85">
                 {review.excerpt}
               </p>
             </article>

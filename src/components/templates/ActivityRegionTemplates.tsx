@@ -8,6 +8,7 @@ import { TripCard } from "@/components/TripCard";
 import type { ActivityPageData, RegionPageData } from "@/data/destinations";
 import { REGIONS } from "@/data/destinations";
 import { getTripsByActivity, getTripsByRegion } from "@/data/trips";
+import { assetPath } from "@/lib/assets";
 
 export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
   const [visibleCount, setVisibleCount] = useState(6);
@@ -37,7 +38,7 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
             <p className="mt-4 text-[15px] leading-[1.7] text-[var(--muted)]">{activity.intro}</p>
           </div>
           <div className="overflow-hidden rounded-2xl bg-[#1a242c]">
-            <img src={activity.image} alt={activity.title} className="aspect-[3/2] w-full object-cover" />
+            <img src={assetPath(activity.image)} alt={activity.title} className="aspect-[3/2] w-full object-cover" />
           </div>
         </section>
 
@@ -57,7 +58,7 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
                 >
                   <div className="aspect-[3/2] overflow-hidden bg-[#1a242c]">
                     <img
-                      src={reg.image}
+                      src={assetPath(reg.image)}
                       alt={reg.name}
                       loading="lazy"
                       className="ace-card-img h-full w-full object-cover"
@@ -65,12 +66,12 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] font-bold text-[var(--ink)]">{reg.name}</h3>
-                      <span className="rounded-full bg-[var(--chip)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--muted)]">
+                      <h3 className="text-[17px] font-bold text-white">{reg.name}</h3>
+                      <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[12px] font-semibold text-white">
                         {reg.tripCount} {reg.tripCount === 1 ? "trip" : "trips"}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
+                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-white/80">
                       {reg.excerpt}
                     </p>
                   </div>
@@ -172,7 +173,7 @@ export function RegionTemplate({ region }: { region: RegionPageData }) {
             <p className="mt-4 text-[15px] leading-[1.7] text-[var(--muted)]">{region.intro}</p>
           </div>
           <div className="overflow-hidden rounded-2xl bg-[#1a242c]">
-            <img src={region.image} alt={region.title} className="aspect-[3/2] w-full object-cover" />
+            <img src={assetPath(region.image)} alt={region.title} className="aspect-[3/2] w-full object-cover" />
           </div>
         </section>
 

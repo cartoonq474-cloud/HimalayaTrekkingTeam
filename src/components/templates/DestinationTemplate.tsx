@@ -11,6 +11,7 @@ import { ACTIVITIES } from "@/data/destinations";
 import { ALL_TRIPS, getTripsByActivity, getTripsByDestination } from "@/data/trips";
 import { REVIEWS_DATA } from "@/data/site";
 import { BLOG_ARTICLES } from "@/data/blog";
+import { assetPath } from "@/lib/assets";
 
 export function DestinationTemplate({ destination }: { destination: DestinationPageData }) {
   const [introOpen, setIntroOpen] = useState(false);
@@ -63,7 +64,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
 
           <div className="overflow-hidden rounded-2xl bg-[#1a242c] shadow-sm">
             <img
-              src={destination.image}
+              src={assetPath(destination.image)}
               alt={destination.title}
               className="aspect-[3/2] w-full object-cover"
             />
@@ -205,7 +206,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
               href={`/${blogFeatured.slug}/`}
               className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-[#162028] p-6"
             >
-              <img src={blogFeatured.image} alt={blogFeatured.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src={assetPath(blogFeatured.image)} alt={blogFeatured.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               <div className="relative z-10 text-white">
                 <span className="inline-block rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-[#1d4ed8]">
@@ -221,7 +222,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
                   href={`/${post.slug}/`}
                   className="grid grid-cols-[130px_1fr] items-center gap-4 rounded-2xl border border-[var(--line)] p-3 hover:shadow-sm"
                 >
-                  <img src={post.image} alt={post.title} className="aspect-[3/2] w-full rounded-xl object-cover" />
+                  <img src={assetPath(post.image)} alt={post.title} className="aspect-[3/2] w-full rounded-xl object-cover" />
                   <div>
                     <span className="text-[11px] font-semibold text-[#1d4ed8]">{post.categoryName}</span>
                     <h3 className="mt-1 text-[14.5px] font-semibold leading-snug text-[var(--ink)]">{post.title}</h3>

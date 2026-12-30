@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Award, CheckCircle2, Heart, Leaf, ShieldCheck, Users } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { WHY_ACE_PILLARS } from "@/data/site";
+import { assetPath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About Us — Himalaya Trekking Team (Est. 2006)",
@@ -47,7 +48,7 @@ export default function AboutUsPage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl bg-[#1a242c]">
-            <img src="/images/ebc-trek.jpg" alt="Himalaya Trekking Team trekking team" className="aspect-[3/2] w-full object-cover" />
+            <img src={assetPath("/images/ebc-trek.jpg")} alt="Himalaya Trekking Team trekking team" className="aspect-[3/2] w-full object-cover" />
           </div>
         </section>
 

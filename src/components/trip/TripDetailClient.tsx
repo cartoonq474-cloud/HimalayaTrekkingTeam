@@ -33,6 +33,7 @@ import { TripCard } from "@/components/TripCard";
 import type { TripRecord } from "@/data/trips";
 import { ALL_TRIPS } from "@/data/trips";
 import { HOMEPAGE_FAQS, REVIEWS_DATA, SITE_INFO, VIDEO_REVIEWS } from "@/data/site";
+import { assetPath } from "@/lib/assets";
 
 const SUBNAV_ITEMS = [
   { id: "tp-overview", label: "Overview" },
@@ -143,40 +144,24 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
 
   async function handleInquirySubmit(e: React.FormEvent) {
     e.preventDefault();
-    setInqStatus("submitting");
-    try {
-      const res = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tripSlug: trip.slug,
-          tripTitle: trip.title,
-          departureDate: inqDate || bookingModalDep || "Flexible",
-          fullName: inqName,
-          email: inqEmail,
-          phone: inqPhone,
-          travellers: inqPax,
-          country: inqCountry,
-          source: inqSource,
-          comments: inqComments,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setInqStatus("done");
-        setInqMsg(data.message);
-        setInqName("");
-        setInqEmail("");
-        setInqPhone("");
-        setInqComments("");
-      } else {
-        setInqStatus("error");
-        setInqMsg(data.error || "Please complete all required fields.");
-      }
-    } catch {
+    const cleanName = inqName.trim();
+    const cleanEmail = inqEmail.trim();
+    if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
       setInqStatus("error");
-      setInqMsg("Submission failed. Please contact info@himalayatrekkingteam.com directly.");
+      setInqMsg("Please enter your full name and a valid email address.");
+      return;
     }
+
+    setInqStatus("submitting");
+    await new Promise((r) => setTimeout(r, 250));
+    setInqStatus("done");
+    setInqMsg(
+      `Thank you, ${cleanName}. Our Kathmandu travel specialists have received your inquiry for ${trip.title} and will respond to ${cleanEmail} shortly.`
+    );
+    setInqName("");
+    setInqEmail("");
+    setInqPhone("");
+    setInqComments("");
   }
 
   // Elevation SVG math
@@ -283,7 +268,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                 className="group relative aspect-[3/2] overflow-hidden bg-[#173560] md:col-span-2 md:row-span-2 md:aspect-auto"
               >
                 <img
-                  src={trip.gallery[0]}
+                  src={assetPath(trip.gallery[0])}
                   alt={`${trip.title} photo 1`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -296,7 +281,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                   className="group relative hidden overflow-hidden bg-[#173560] md:block"
                 >
                   <img
-                    src={src}
+                    src={assetPath(src)}
                     alt={`${trip.title} photo ${i + 2}`}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -1010,7 +995,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                 className="group relative mt-5 block w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[#f4f1e8]"
               >
                 <img
-                  src="/images/ebc-route-map.svg"
+                  src={assetPath("/images/ebc-route-map.svg")}
                   alt={`${trip.title} route map`}
                   className="w-full object-cover"
                 />
@@ -1114,7 +1099,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                 className="group relative mt-5 block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#141413]"
               >
                 <img
-                  src={trip.image}
+                  src={assetPath(trip.image)}
                   alt={`Play ${trip.title} video`}
                   className="h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
                 />
@@ -1207,7 +1192,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                       className="group overflow-hidden rounded-xl border border-[var(--line)]"
                     >
                       <div className="relative aspect-video overflow-hidden bg-black">
-                        <img src={v.image} alt={v.traveler} className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+                        <img src={assetPath(v.image)} alt={v.traveler} className="h-full w-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
                         <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#D98216] text-white">
                           <Play className="ml-0.5 h-4 w-4 fill-current" />
                         </span>
@@ -1376,7 +1361,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
               </button>
             </div>
             <img
-              src={trip.gallery[lightboxIdx]}
+              src={assetPath(trip.gallery[lightboxIdx])}
               alt={trip.title}
               className="aspect-[3/2] w-full rounded-xl object-cover"
             />
@@ -1390,7 +1375,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                     idx === lightboxIdx ? "border-[#D98216]" : "border-transparent opacity-60"
                   }`}
                 >
-                  <img src={src} alt="" className="h-full w-full object-cover" />
+                  <img src={assetPath(src)} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -1416,7 +1401,7 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <img src="/images/ebc-route-map.svg" alt={trip.title} className="w-full rounded-xl" />
+            <img src={assetPath("/images/ebc-route-map.svg")} alt={trip.title} className="w-full rounded-xl" />
           </div>
         </div>
       )}

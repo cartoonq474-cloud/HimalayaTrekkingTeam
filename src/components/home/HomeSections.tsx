@@ -25,6 +25,7 @@ import {
 import { ACTIVITIES, DESTINATIONS } from "@/data/destinations";
 import { ALL_TRIPS } from "@/data/trips";
 import { BLOG_ARTICLES } from "@/data/blog";
+import { assetPath } from "@/lib/assets";
 
 /* Section 4: Why Choose Us (#173560 Deep Navy band + crisp white icon badges preserving exact live SVGs) */
 export function WhyAceSection() {
@@ -131,7 +132,7 @@ export function VideoReviewsSection() {
                 className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[14px] border border-white/20 bg-[#173560] text-left shadow-lg"
               >
                 <img
-                  src={item.image}
+                  src={assetPath(item.image)}
                   alt={item.traveler}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -254,7 +255,7 @@ export function DestinationsSection() {
               className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] border border-white/15 bg-[#0f2647] shadow-xl"
             >
               <img
-                src={dest.image}
+                src={assetPath(dest.image)}
                 alt={dest.name}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -381,7 +382,7 @@ export function ActivitiesSection() {
             >
               <div className="aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-white/20 bg-[#173560] shadow-lg">
                 <img
-                  src={act.image}
+                  src={assetPath(act.image)}
                   alt={act.shortTitle}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -433,12 +434,12 @@ export function EbcComparisonSection() {
           {EBC_POPULAR_OPTIONS.map((opt) => (
             <div
               key={opt.slug}
-              className="flex w-[312px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/15 bg-white text-[#173560] shadow-xl lg:w-auto"
+              className="flex w-[312px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/22 bg-[#0260a5] text-white shadow-xl lg:w-auto"
             >
               <div>
                 <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0f2647]">
                   <img
-                    src={opt.image}
+                    src={assetPath(opt.image)}
                     alt={opt.title}
                     loading="lazy"
                     className="h-full w-full object-cover"
@@ -454,42 +455,42 @@ export function EbcComparisonSection() {
                 <div className="p-6 pb-5">
                   <span
                     className={`inline-block rounded-full px-3 py-1 text-[12px] font-semibold ${
-                      tierStyles[opt.tier] ?? "bg-[#edf4fb] text-[#173560]"
+                      tierStyles[opt.tier] ?? "bg-white/15 text-white"
                     }`}
                   >
                     {opt.tier}
                   </span>
 
-                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-[#173560]">
-                    <Link href={`/trip/${opt.slug}/`} className="hover:text-[#0260a5] hover:underline">
+                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-white">
+                    <Link href={`/trip/${opt.slug}/`} className="hover:text-[#ffd28a] hover:underline">
                       {opt.title}
                     </Link>
                   </h3>
 
                   <div className="mt-3.5 flex items-center justify-between gap-2 pb-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4e2f0] bg-[#edf4fb] px-3 py-1 text-[12.5px] font-semibold text-[#173560]">
-                      <CardCalendarIcon className="h-4 w-4 text-[#0260a5]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[12.5px] font-semibold text-white">
+                      <CardCalendarIcon className="h-4 w-4 text-white/90" />
                       {opt.days} days
                     </span>
                     <div className="text-right">
-                      <span className="text-[12px] text-[#4b6584]">From </span>
-                      <span className="text-[18px] font-bold text-[#173560]">
+                      <span className="text-[12px] text-white/75">From </span>
+                      <span className="text-[18px] font-bold text-white">
                         USD {opt.priceUsd.toLocaleString()}
                       </span>
-                      <span className="text-[12px] text-[#4b6584]"> per person</span>
+                      <span className="text-[12px] text-white/75"> per person</span>
                     </div>
                   </div>
 
-                  <p className="border-t border-[#e2edf7] pt-4 text-[13.5px] leading-[1.6] text-[#2c4668]">
-                    <strong className="font-bold text-[#173560]">Best for:</strong> {opt.bestFor}
+                  <p className="border-t border-white/20 pt-4 text-[13.5px] leading-[1.6] text-white/85">
+                    <strong className="font-bold text-white">Best for:</strong> {opt.bestFor}
                   </p>
 
-                  {/* Amber Check Circles & Soft Gray Minus Circles */}
+                  {/* Amber Check Circles & Soft Minus Circles */}
                   <ul className="mt-5 space-y-3 text-[13.5px]">
                     {opt.features.map((feat) => (
                       <li key={feat.label} className="flex items-center gap-2.5">
                         {feat.included ? <EoIncludedIcon className="h-6 w-6 shrink-0" /> : <EoExcludedIcon className="h-6 w-6 shrink-0" />}
-                        <span className={feat.included ? "text-[#173560]" : "text-[#7a8fa6]"}>
+                        <span className={feat.included ? "text-white" : "text-white/55"}>
                           {feat.label}
                         </span>
                       </li>
@@ -498,7 +499,7 @@ export function EbcComparisonSection() {
                 </div>
               </div>
 
-              <div className="border-t border-[#e2edf7] p-5">
+              <div className="border-t border-white/20 p-5">
                 <Link href={`/trip/${opt.slug}/`} className="ace-btn-gold w-full py-3">
                   View trip
                 </Link>
@@ -869,7 +870,7 @@ export function CommunitySection() {
                 className="group overflow-hidden rounded-[14px] border border-white/15 bg-[#0f2647]"
               >
                 <img
-                  src={photo.src}
+                  src={assetPath(photo.src)}
                   alt={photo.title}
                   loading="lazy"
                   className="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -915,7 +916,7 @@ export function CommunitySection() {
               </button>
             </div>
             <img
-              src={photos[lightboxIdx].src}
+              src={assetPath(photos[lightboxIdx].src)}
               alt={photos[lightboxIdx].title}
               className="aspect-[3/2] w-full rounded-xl object-cover"
             />
@@ -952,7 +953,7 @@ export function BlogSection() {
             className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[20px] border border-white/20 bg-[#173560] p-7 shadow-xl lg:min-h-[500px]"
           >
             <img
-              src={featured.image}
+              src={assetPath(featured.image)}
               alt={featured.title}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -974,27 +975,27 @@ export function BlogSection() {
             </div>
           </Link>
 
-          {/* Right Stack of 3 Crisp White Horizontal Row Cards */}
+          {/* Right Stack of 3 #0260a5 Horizontal Row Cards */}
           <div className="flex flex-col justify-between gap-5">
             {secondary.map((post) => (
               <Link
                 key={post.slug}
                 href={`/${post.slug}/`}
-                className="group grid grid-cols-[140px_1fr] items-center gap-4 rounded-[16px] border border-white/20 bg-white p-3.5 text-[#173560] shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[196px_1fr]"
+                className="group grid grid-cols-[140px_1fr] items-center gap-4 rounded-[16px] border border-white/22 bg-[#0260a5] p-3.5 text-white shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[196px_1fr]"
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-[12px] bg-[#173560]">
                   <img
-                    src={post.image}
+                    src={assetPath(post.image)}
                     alt={post.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div className="pr-2">
-                  <span className="inline-block rounded-full border border-[#d4e2f0] bg-[#edf4fb] px-3 py-1 text-[11.5px] font-semibold text-[#0260a5]">
+                  <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-semibold text-white">
                     {post.categoryName}
                   </span>
-                  <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5] group-hover:underline">
+                  <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-white group-hover:text-[#ffd28a] group-hover:underline">
                     {post.title}
                   </h3>
                 </div>

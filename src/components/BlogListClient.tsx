@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Clock, Search } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BLOG_ARTICLES, BLOG_CATEGORIES, type BlogArticle } from "@/data/blog";
+import { assetPath } from "@/lib/assets";
 
 export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: string }) {
   const [query, setQuery] = useState("");
@@ -138,7 +139,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
             <Link href={`/${featured.slug}/`} className="group block">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#1a242c]">
                 <img
-                  src={featured.image}
+                  src={assetPath(featured.image)}
                   alt={featured.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -166,7 +167,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                 >
                   <div className="aspect-[3/2] overflow-hidden rounded-xl bg-[#1a242c]">
                     <img
-                      src={post.image}
+                      src={assetPath(post.image)}
                       alt={post.title}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
@@ -200,7 +201,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                 >
                   <div className="aspect-[3/2] overflow-hidden bg-[#1a242c]">
                     <img
-                      src={post.image}
+                      src={assetPath(post.image)}
                       alt={post.title}
                       loading="lazy"
                       className="ace-card-img h-full w-full object-cover"
@@ -208,17 +209,17 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="inline-block rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#1d4ed8]">
+                      <span className="inline-block rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-white">
                         {post.categoryName}
                       </span>
-                      <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--link)]">
+                      <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-white group-hover:text-[#ffd28a]">
                         {post.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
+                      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-white/80">
                         {post.excerpt}
                       </p>
                     </div>
-                    <p className="mt-4 flex items-center gap-1.5 text-[12px] text-[var(--muted)]">
+                    <p className="mt-4 flex items-center gap-1.5 text-[12px] text-white/75">
                       {post.date} · <Clock className="h-3.5 w-3.5" /> {post.readTime}
                     </p>
                   </div>

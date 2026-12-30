@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Play, X } from "lucide-react";
 import { SITE_INFO } from "@/data/site";
+import { assetPath } from "@/lib/assets";
 
 export function TrustPartnerSection() {
   const [expanded, setExpanded] = useState(false);
@@ -27,9 +28,9 @@ export function TrustPartnerSection() {
               className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-[#0f2647] text-left shadow-lg"
             >
               <img
-                src="/images/abc-trek.jpg"
+                src={assetPath("/images/abc-trek.jpg")}
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/images/abc-trek.svg";
+                  (e.currentTarget as HTMLImageElement).src = assetPath("/images/abc-trek.svg");
                 }}
                 alt="What our travelers say about Himalaya Trekking Team"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

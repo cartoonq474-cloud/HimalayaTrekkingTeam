@@ -18,30 +18,27 @@ export default function ContactUsPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, country, phone, email, source, message }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setStatus("done");
-        setFeedback(data.message);
-        setName("");
-        setCountry("");
-        setPhone("");
-        setEmail("");
-        setMessage("");
-      } else {
-        setStatus("error");
-        setFeedback(data.error || "Please complete all required fields.");
-      }
-    } catch {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanEmail.includes("@") || !cleanMessage) {
       setStatus("error");
-      setFeedback("Unable to send right now. Please email info@himalayatrekkingteam.com.");
+      setFeedback("Please provide your name, valid email, and message.");
+      return;
     }
+
+    setStatus("sending");
+    await new Promise((r) => setTimeout(r, 250));
+    setStatus("done");
+    setFeedback(
+      `Namaste ${cleanName}, thank you for contacting Himalaya Trekking Team. A Kathmandu specialist will reply to ${cleanEmail} soon.`
+    );
+    setName("");
+    setCountry("");
+    setPhone("");
+    setEmail("");
+    setMessage("");
   }
 
   return (

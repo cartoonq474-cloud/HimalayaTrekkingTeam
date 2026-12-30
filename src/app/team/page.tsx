@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { TEAM_MEMBERS } from "@/data/company";
+import { assetPath } from "@/lib/assets";
 
 export default function TeamPage() {
   const [query, setQuery] = useState("");
@@ -25,7 +26,7 @@ export default function TeamPage() {
       {/* Banner */}
       <section className="relative h-[260px] w-full overflow-hidden bg-[#173560] sm:h-[340px]">
         <img
-          src="/images/abc-trek.jpg"
+          src={assetPath("/images/abc-trek.jpg")}
           alt="Himalaya Trekking Team local guides and office team"
           className="h-full w-full object-cover opacity-70"
         />
@@ -81,11 +82,11 @@ export default function TeamPage() {
                   {member.initials}
                 </div>
                 <div className="mt-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D98216]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ffd28a]">
                     {member.department}
                   </span>
-                  <h2 className="mt-1 text-[17px] font-bold text-[var(--ink)]">{member.name}</h2>
-                  <p className="mt-0.5 text-[13.5px] text-[var(--muted)]">{member.role}</p>
+                  <h2 className="mt-1 text-[17px] font-bold text-white">{member.name}</h2>
+                  <p className="mt-0.5 text-[13.5px] text-white/80">{member.role}</p>
                 </div>
               </Link>
             </li>

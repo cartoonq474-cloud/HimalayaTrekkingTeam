@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ExternalLink, Play, X } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { VIDEO_REVIEWS } from "@/data/site";
+import { assetPath } from "@/lib/assets";
 
 export default function VideoReviewsPage() {
   const [active, setActive] = useState<(typeof VIDEO_REVIEWS)[number] | null>(null);
@@ -41,7 +42,7 @@ export default function VideoReviewsPage() {
                 className="group relative block aspect-video w-full overflow-hidden bg-black"
               >
                 <img
-                  src={item.image}
+                  src={assetPath(item.image)}
                   alt={item.traveler}
                   className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                 />

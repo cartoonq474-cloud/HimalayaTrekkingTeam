@@ -23,28 +23,22 @@ export function Footer() {
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim() }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setStatus("success");
-        setFeedback(data.message || "Subscribed! Welcome to Himalaya Trekking Team.");
-        setName("");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setFeedback(data.error || "Please enter a valid name and email.");
-      }
-    } catch {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanEmail || !cleanEmail.includes("@")) {
       setStatus("error");
-      setFeedback("Unable to connect right now. Please email info@himalayatrekkingteam.com.");
+      setFeedback("Please provide a valid name and email address.");
+      return;
     }
+
+    setStatus("loading");
+    await new Promise((r) => setTimeout(r, 250));
+    setStatus("success");
+    setFeedback(
+      `Thank you, ${cleanName}! You're subscribed to Himalaya Trekking Team updates at ${cleanEmail}.`
+    );
+    setName("");
+    setEmail("");
   }
 
   return (

@@ -12,6 +12,7 @@ import {
   HeroSustainabilityIcon,
 } from "@/components/ExactIcons";
 import { ALL_TRIPS } from "@/data/trips";
+import { assetPath } from "@/lib/assets";
 
 const POPULAR_HERO_SLUGS = [
   "everest-base-camp-trek",
@@ -52,9 +53,9 @@ export function HeroSection() {
       {/* Full-bleed Ama Dablam Backdrop with Deep Navy to #0260a5 Gradient */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
-          src="/images/hero-ama-dablam.jpg"
+          src={assetPath("/images/hero-ama-dablam.jpg")}
           onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = "/images/hero-ama-dablam.svg";
+            (e.currentTarget as HTMLImageElement).src = assetPath("/images/hero-ama-dablam.svg");
           }}
           alt="Mount Ama Dablam golden hour sunrise in the Nepal Himalayas"
           className={`h-full w-full object-cover object-center transition-transform duration-[18000ms] ease-out ${
