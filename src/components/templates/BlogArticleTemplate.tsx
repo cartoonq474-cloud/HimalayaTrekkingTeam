@@ -160,11 +160,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                   <img src={assetPath(rel.image)} alt={rel.title} className="ace-card-img h-full w-full object-cover" />
                 </div>
                 <div className="p-4">
-                  <span className="text-[11.5px] font-semibold text-[#ffd28a]">{rel.categoryName}</span>
-                  <h3 className="mt-1.5 text-[16px] font-bold leading-snug text-white">
+                  <span className="text-[11.5px] font-semibold text-[#0260a5]">{rel.categoryName}</span>
+                  <h3 className="mt-1.5 text-[16px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
                     {rel.title}
                   </h3>
-                  <p className="mt-2 text-[12px] text-white/75">
+                  <p className="mt-2 text-[12px] text-[#4b6584]">
                     {rel.date} · {rel.readTime}
                   </p>
                 </div>

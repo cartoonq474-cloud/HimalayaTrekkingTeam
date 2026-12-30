@@ -221,20 +221,20 @@ h4 {
   display: none;
 }
 
-/* Trip Card Surface (#0260a5 Himalayan Blue Card on #0B3150 / #173560) */
+/* Warm Off-White Card (#FAF9F6) on #0B3150 / #173560 */
 .ace-trip-card {
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: #0260a5;
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #FAF9F6;
+  color: #173560;
   overflow: hidden;
-  box-shadow: 0 12px 28px -10px rgba(4, 18, 34, 0.5);
+  box-shadow: 0 12px 28px -10px rgba(2, 10, 20, 0.45);
   transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .ace-trip-card:hover {
   border-color: #D98216;
-  box-shadow: 0 20px 36px -10px rgba(4, 18, 34, 0.62);
+  box-shadow: 0 20px 36px -10px rgba(2, 10, 20, 0.58);
   transform: translateY(-2px);
 }
 

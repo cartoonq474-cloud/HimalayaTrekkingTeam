@@ -409,12 +409,12 @@ export function ActivitiesSection() {
   );
 }
 
-/* Section 8: EBC Popular Options (#173560 Deep Navy band + 3 Crisp White Option A Cards) */
+/* Section 8: EBC Popular Options (#173560 Deep Navy band + 3 #FAF9F6 Cards) */
 export function EbcComparisonSection() {
   const tierStyles: Record<string, string> = {
-    Standard: "bg-[#e3efff] text-[#0260a5]",
-    "Fly back": "bg-[#dff5e9] text-[#0a7253]",
-    Luxury: "bg-[#fff1dc] text-[#b45309]",
+    Standard: "bg-[#ddebfa] text-[#0260a5]",
+    "Fly back": "bg-[#d9f0e4] text-[#0a7253]",
+    Luxury: "bg-[#faebd6] text-[#b45309]",
   };
 
   return (
@@ -434,7 +434,7 @@ export function EbcComparisonSection() {
           {EBC_POPULAR_OPTIONS.map((opt) => (
             <div
               key={opt.slug}
-              className="flex w-[312px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/22 bg-[#0260a5] text-white shadow-xl lg:w-auto"
+              className="flex w-[312px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/20 bg-[#FAF9F6] text-[#173560] shadow-xl lg:w-auto"
             >
               <div>
                 <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0f2647]">
@@ -455,42 +455,42 @@ export function EbcComparisonSection() {
                 <div className="p-6 pb-5">
                   <span
                     className={`inline-block rounded-full px-3 py-1 text-[12px] font-semibold ${
-                      tierStyles[opt.tier] ?? "bg-white/15 text-white"
+                      tierStyles[opt.tier] ?? "bg-white text-[#173560]"
                     }`}
                   >
                     {opt.tier}
                   </span>
 
-                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-white">
-                    <Link href={`/trip/${opt.slug}/`} className="hover:text-[#ffd28a] hover:underline">
+                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-[#173560]">
+                    <Link href={`/trip/${opt.slug}/`} className="hover:text-[#0260a5] hover:underline">
                       {opt.title}
                     </Link>
                   </h3>
 
                   <div className="mt-3.5 flex items-center justify-between gap-2 pb-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[12.5px] font-semibold text-white">
-                      <CardCalendarIcon className="h-4 w-4 text-white/90" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[12.5px] font-semibold text-[#173560]">
+                      <CardCalendarIcon className="h-4 w-4 text-[#0260a5]" />
                       {opt.days} days
                     </span>
                     <div className="text-right">
-                      <span className="text-[12px] text-white/75">From </span>
-                      <span className="text-[18px] font-bold text-white">
+                      <span className="text-[12px] text-[#4b6584]">From </span>
+                      <span className="text-[18px] font-bold text-[#173560]">
                         USD {opt.priceUsd.toLocaleString()}
                       </span>
-                      <span className="text-[12px] text-white/75"> per person</span>
+                      <span className="text-[12px] text-[#4b6584]"> per person</span>
                     </div>
                   </div>
 
-                  <p className="border-t border-white/20 pt-4 text-[13.5px] leading-[1.6] text-white/85">
-                    <strong className="font-bold text-white">Best for:</strong> {opt.bestFor}
+                  <p className="border-t border-[#e0dcd8] pt-4 text-[13.5px] leading-[1.6] text-[#2c4668]">
+                    <strong className="font-bold text-[#173560]">Best for:</strong> {opt.bestFor}
                   </p>
 
-                  {/* Amber Check Circles & Soft Minus Circles */}
+                  {/* Amber Check Circles & Soft Gray Minus Circles */}
                   <ul className="mt-5 space-y-3 text-[13.5px]">
                     {opt.features.map((feat) => (
                       <li key={feat.label} className="flex items-center gap-2.5">
                         {feat.included ? <EoIncludedIcon className="h-6 w-6 shrink-0" /> : <EoExcludedIcon className="h-6 w-6 shrink-0" />}
-                        <span className={feat.included ? "text-white" : "text-white/55"}>
+                        <span className={feat.included ? "text-[#173560]" : "text-[#7a8fa6]"}>
                           {feat.label}
                         </span>
                       </li>
@@ -499,7 +499,7 @@ export function EbcComparisonSection() {
                 </div>
               </div>
 
-              <div className="border-t border-white/20 p-5">
+              <div className="border-t border-[#e0dcd8] p-5">
                 <Link href={`/trip/${opt.slug}/`} className="ace-btn-gold w-full py-3">
                   View trip
                 </Link>
@@ -975,13 +975,13 @@ export function BlogSection() {
             </div>
           </Link>
 
-          {/* Right Stack of 3 #0260a5 Horizontal Row Cards */}
+          {/* Right Stack of 3 #FAF9F6 Horizontal Row Cards */}
           <div className="flex flex-col justify-between gap-5">
             {secondary.map((post) => (
               <Link
                 key={post.slug}
                 href={`/${post.slug}/`}
-                className="group grid grid-cols-[140px_1fr] items-center gap-4 rounded-[16px] border border-white/22 bg-[#0260a5] p-3.5 text-white shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[196px_1fr]"
+                className="group grid grid-cols-[140px_1fr] items-center gap-4 rounded-[16px] border border-white/25 bg-[#FAF9F6] p-3.5 text-[#173560] shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[196px_1fr]"
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-[12px] bg-[#173560]">
                   <img
@@ -992,10 +992,10 @@ export function BlogSection() {
                   />
                 </div>
                 <div className="pr-2">
-                  <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-semibold text-white">
+                  <span className="inline-block rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#0260a5]">
                     {post.categoryName}
                   </span>
-                  <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-white group-hover:text-[#ffd28a] group-hover:underline">
+                  <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5] group-hover:underline">
                     {post.title}
                   </h3>
                 </div>

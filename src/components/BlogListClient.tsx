@@ -209,17 +209,17 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="inline-block rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-white">
+                      <span className="inline-block rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0260a5]">
                         {post.categoryName}
                       </span>
-                      <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-white group-hover:text-[#ffd28a]">
+                      <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
                         {post.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-white/80">
+                      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#4b6584]">
                         {post.excerpt}
                       </p>
                     </div>
-                    <p className="mt-4 flex items-center gap-1.5 text-[12px] text-white/75">
+                    <p className="mt-4 flex items-center gap-1.5 text-[12px] text-[#4b6584]">
                       {post.date} · <Clock className="h-3.5 w-3.5" /> {post.readTime}
                     </p>
                   </div>

@@ -49,7 +49,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative flex min-h-[700px] w-full flex-col justify-between overflow-hidden bg-[#173560] text-white lg:min-h-[812px]">
+    <section className="relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden bg-[#173560] text-white sm:min-h-[520px] lg:min-h-[560px]">
       {/* Full-bleed Ama Dablam Backdrop with Deep Navy to #0260a5 Gradient */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
@@ -72,7 +72,7 @@ export function HeroSection() {
       </div>
 
       {/* Top-Right Pause / Play Button */}
-      <div className="relative z-10 flex justify-end px-5 pt-5 lg:px-8">
+      <div className="relative z-10 flex justify-end px-5 pt-4 lg:px-8">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
@@ -90,18 +90,18 @@ export function HeroSection() {
       </div>
 
       {/* Center Hero Title + Search Bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[900px] flex-col items-center px-5 py-12 text-center">
-        <h1 className="text-[32px] font-bold leading-[1.16] tracking-[-0.02em] text-white drop-shadow-xs sm:text-[40px] lg:text-[44px] lg:leading-[52px]">
+      <div className="relative z-20 mx-auto flex w-full max-w-[900px] flex-col items-center px-5 py-6 text-center lg:py-8">
+        <h1 className="text-[30px] font-bold leading-[1.16] tracking-[-0.02em] text-white drop-shadow-xs sm:text-[38px] lg:text-[42px] lg:leading-[48px]">
           Premier Trekking Company in Nepal
         </h1>
 
-        <p className="mt-3 text-[16px] font-medium leading-[1.4] text-white/95 drop-shadow-xs sm:text-[18px] lg:text-[20px]">
+        <p className="mt-2.5 text-[15.5px] font-medium leading-[1.4] text-white/95 drop-shadow-xs sm:text-[17px] lg:text-[19px]">
           <span className="font-semibold text-[#f5b452]">Experience the Difference</span> with local
           Himalayan experts since 2006.
         </p>
 
         {/* White Pill Search Form + Live Autocomplete Dropdown */}
-        <div className="relative mt-7 w-full max-w-[700px]">
+        <div className="relative mt-5 w-full max-w-[680px]">
           <form
             onSubmit={handleSubmit}
             className="flex items-center rounded-[14px] bg-white p-1.5 pl-4 shadow-2xl"
@@ -158,7 +158,7 @@ export function HeroSection() {
 
       {/* Bottom 4-Item Trust Strip (exact 40x40 live SVGs) */}
       <div className="relative z-10 w-full">
-        <div className="ace-wrap mx-auto grid max-w-[1040px] grid-cols-2 gap-x-6 gap-y-5 pb-9 pt-4 lg:grid-cols-4">
+        <div className="ace-wrap mx-auto grid max-w-[1040px] grid-cols-2 gap-x-6 gap-y-4 pb-6 pt-3 lg:grid-cols-4">
           <div className="flex items-center gap-3.5 lg:justify-center">
             <HeroExperienceIcon className="h-10 w-10 shrink-0 text-[#f5b452]" />
             <div className="leading-tight">

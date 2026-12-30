@@ -82,11 +82,11 @@ export default function TeamPage() {
                   {member.initials}
                 </div>
                 <div className="mt-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ffd28a]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D98216]">
                     {member.department}
                   </span>
-                  <h2 className="mt-1 text-[17px] font-bold text-white">{member.name}</h2>
-                  <p className="mt-0.5 text-[13.5px] text-white/80">{member.role}</p>
+                  <h2 className="mt-1 text-[17px] font-bold text-[#173560]">{member.name}</h2>
+                  <p className="mt-0.5 text-[13.5px] text-[#4b6584]">{member.role}</p>
                 </div>
               </Link>
             </li>

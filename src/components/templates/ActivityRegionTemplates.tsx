@@ -66,12 +66,12 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] font-bold text-white">{reg.name}</h3>
-                      <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[12px] font-semibold text-white">
+                      <h3 className="text-[17px] font-bold text-[#173560]">{reg.name}</h3>
+                      <span className="rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#4b6584]">
                         {reg.tripCount} {reg.tripCount === 1 ? "trip" : "trips"}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-white/80">
+                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#4b6584]">
                       {reg.excerpt}
                     </p>
                   </div>

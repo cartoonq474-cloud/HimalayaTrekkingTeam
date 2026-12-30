@@ -28,7 +28,7 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
     >
       <div>
         {/* 3:2 Photo */}
-        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0B3150]">
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#173560]">
           <img
             src={assetPath(trip.image)}
             alt={trip.title}
@@ -43,20 +43,20 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
           )}
         </div>
 
-        {/* Body on #0260a5 */}
+        {/* Body */}
         <div className="p-4 pb-3">
           {/* Metadata pills */}
           <div className="mb-2.5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[12px] font-medium text-white">
-              <CardCalendarIcon className="h-4 w-4 text-white/90" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-2.5 py-1 text-[12px] font-medium text-[#173560]">
+              <CardCalendarIcon className="h-4 w-4 text-[#4b6584]" />
               {trip.days} {trip.days === 1 ? "Day" : "Days"}
             </span>
             {!hideTripType && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${
                   trip.tripType === "Group & Private"
-                    ? "bg-[#e3f4ea] text-[#0f6236]"
-                    : "bg-[#f3ebff] text-[#6d28d9]"
+                    ? "bg-[#dfefe6] text-[#0f6236]"
+                    : "bg-[#ede5fb] text-[#6d28d9]"
                 }`}
               >
                 <CardGroupIcon className="h-4 w-4" />
@@ -66,30 +66,30 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
           </div>
 
           {/* Title */}
-          <h3 className="text-[16px] font-semibold leading-[1.4] text-white transition-colors group-hover:text-[#ffd28a]">
+          <h3 className="text-[16px] font-semibold leading-[1.4] text-[#173560] transition-colors group-hover:text-[#0B3150]">
             {trip.title}
           </h3>
 
           {/* Extra lines for Find Trips variant */}
           {variant === "finder" && (
             <div className="mt-2.5 space-y-1.5">
-              <p className="text-[13px] text-white/80">
+              <p className="text-[13px] text-[#4b6584]">
                 {trip.destination}
                 {trip.region ? ` · ${trip.region}` : ""}
               </p>
-              <div className="flex items-center gap-2 text-[12px] text-white/80">
+              <div className="flex items-center gap-2 text-[12px] text-[#4b6584]">
                 <div className="flex items-center gap-0.5" aria-label={`Difficulty level ${trip.difficultyLevel} of 5`}>
                   {[1, 2, 3, 4, 5].map((lvl) => (
                     <span
                       key={lvl}
                       className={`h-1.5 w-3 rounded-full ${
-                        lvl <= trip.difficultyLevel ? "bg-[#D98216]" : "bg-white/25"
+                        lvl <= trip.difficultyLevel ? "bg-[#D98216]" : "bg-[#d5d1cd]"
                       }`}
                     />
                   ))}
                 </div>
-                <span className="font-medium text-white/95">{trip.difficultyLabel}</span>
-                <Info className="h-3.5 w-3.5 text-white/75" />
+                <span className="font-medium text-[#2c4668]">{trip.difficultyLabel}</span>
+                <Info className="h-3.5 w-3.5 text-[#4b6584]" />
               </div>
             </div>
           )}
@@ -97,27 +97,27 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
       </div>
 
       {/* Price & Amber Circle Arrow Footer */}
-      <div className="mx-4 flex items-end justify-between border-t border-white/20 pb-4 pt-3.5">
+      <div className="mx-4 flex items-end justify-between border-t border-[#e0dcd8] pb-4 pt-3.5">
         <div>
           {trip.priceUsd !== null ? (
             <>
-              <span className="block text-[11px] font-medium text-white/75">From</span>
+              <span className="block text-[11px] font-medium text-[#4b6584]">From</span>
               <div className="flex items-baseline gap-1">
-                <span className="text-[18px] font-bold tracking-tight text-white">
+                <span className="text-[18px] font-bold tracking-tight text-[#173560]">
                   USD {trip.priceUsd.toLocaleString()}
                 </span>
-                <span className="text-[12px] text-white/75">per person</span>
+                <span className="text-[12px] text-[#4b6584]">per person</span>
               </div>
             </>
           ) : (
-            <span className="inline-block text-[12px] font-bold uppercase tracking-wide text-white/85">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-wide text-[#4b6584]">
               PRICE ON REQUEST
             </span>
           )}
         </div>
 
         <span
-          className="ace-card-go inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D98216] text-white shadow-sm"
+          className="ace-card-go inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D98216] text-white"
           aria-hidden="true"
         >
           <ExactArrowRightIcon className="h-5 w-5" />
