@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Leaf } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import {
   ExactAiIcon,
   ExactSocialIcon,
@@ -11,7 +11,8 @@ import {
   FooterPhoneIcon,
   FooterSosIcon,
 } from "@/components/ExactIcons";
-import { AceLogo, FlagIcon, PlatformMark, WhatsAppIcon } from "./AceLogo";
+import { AceLogo, FlagIcon, WhatsAppIcon } from "./AceLogo";
+import { assetPath } from "@/lib/assets";
 import { ASSOCIATIONS, REPRESENTATIVES, SITE_INFO } from "@/data/site";
 import { FOOTER_COLUMNS } from "@/data/navigation";
 
@@ -47,10 +48,10 @@ export function Footer() {
       <section className="w-full bg-[#D98216] py-10 text-white">
         <div className="ace-wrap flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-[420px]">
-            <h2 className="text-[24px] font-bold tracking-tight text-white">
+            <h2 className="text-[1.5rem] font-bold tracking-tight text-white">
               Sign up for our newsletter
             </h2>
-            <p className="mt-1 text-[14.5px] text-white/90">
+            <p className="mt-1 text-[0.9063rem] text-white/90">
               Trek ideas, departure dates and offers from Himalaya Trekking Team.
             </p>
           </div>
@@ -67,7 +68,7 @@ export function Footer() {
                 placeholder="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-12 flex-1 rounded-full bg-white px-5 text-[14px] text-[#173560] placeholder:text-[#4b6584] focus:outline-none focus:ring-2 focus:ring-[#173560]"
+                className="h-12 flex-1 rounded-full bg-white px-5 text-[0.875rem] text-[#173560] placeholder:text-[#4b6584] focus:outline-none focus:ring-2 focus:ring-[#173560]"
               />
               <input
                 type="email"
@@ -76,25 +77,25 @@ export function Footer() {
                 placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-12 flex-1 rounded-full bg-white px-5 text-[14px] text-[#173560] placeholder:text-[#4b6584] focus:outline-none focus:ring-2 focus:ring-[#173560]"
+                className="h-12 flex-1 rounded-full bg-white px-5 text-[0.875rem] text-[#173560] placeholder:text-[#4b6584] focus:outline-none focus:ring-2 focus:ring-[#173560]"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-12 shrink-0 rounded-full bg-[#173560] px-7 text-[14px] font-semibold text-white shadow-md transition-colors hover:bg-[#0f2647] disabled:opacity-60"
+                className="h-12 shrink-0 rounded-full bg-[#173560] px-7 text-[0.875rem] font-semibold text-white shadow-md transition-colors hover:bg-[#0f2647] disabled:opacity-60"
               >
                 {status === "loading" ? "Subscribing..." : "Subscribe"}
               </button>
             </form>
             {status === "success" ? (
-              <p className="mt-2.5 flex items-center gap-1.5 text-[13px] font-semibold text-white">
+              <p className="mt-2.5 flex items-center gap-1.5 text-[0.8125rem] font-semibold text-white">
                 <CheckCircle2 className="h-4 w-4" />
                 {feedback}
               </p>
             ) : status === "error" ? (
-              <p className="mt-2 text-[13px] font-semibold text-[#fff3cd]">{feedback}</p>
+              <p className="mt-2 text-[0.8125rem] font-semibold text-[#fff3cd]">{feedback}</p>
             ) : (
-              <p className="mt-2.5 text-[12px] text-white/85">
+              <p className="mt-2.5 text-[0.75rem] text-white/85">
                 By subscribing you agree to receive emails from Himalaya Trekking Team. Unsubscribe at any time.
               </p>
             )}
@@ -103,25 +104,56 @@ export function Footer() {
       </section>
 
       {/* 2. Associations Marquee (Crisp White Band) */}
-      <section className="w-full overflow-hidden border-b border-[#d4e2f0] bg-white py-10">
-        <div className="ace-wrap mb-6 text-center">
-          <h2 className="text-[20px] font-bold tracking-tight text-[#173560]">
+      <section
+        aria-label="Affiliations and tourism associations"
+        className="w-full overflow-hidden border-b border-[#d4e2f0] bg-white py-10"
+      >
+        <div className="ace-wrap mb-7 text-center">
+          <h2 className="text-[1.25rem] font-bold tracking-tight text-[#173560]">
             We&apos;re associated with
           </h2>
+          <p className="mt-1 text-[0.8125rem] text-[#4b6584]">
+            Licensed and affiliated with leading Himalayan and global sustainable travel organizations
+          </p>
         </div>
+
         <div className="relative w-full overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-28"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-28"
+          />
+
           <div className="ace-marquee-track">
-            {[...ASSOCIATIONS, ...ASSOCIATIONS].map((assoc, idx) => (
+            {[0, 1].map((dupIdx) => (
               <div
-                key={`${assoc.name}-${idx}`}
-                className="flex h-[58px] min-w-[164px] flex-col items-center justify-center rounded-xl border border-[#d4e2f0] bg-[#f4f8fc] px-4 text-center"
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="ace-marquee-group"
               >
-                <span className="text-[13px] font-bold tracking-tight text-[#173560]">
-                  {assoc.name}
-                </span>
-                <span className="max-w-[140px] truncate text-[10px] text-[#4b6584]">
-                  {assoc.subtitle}
-                </span>
+                {ASSOCIATIONS.map((assoc) => (
+                  <a
+                    key={`${dupIdx}-${assoc.name}`}
+                    href={assoc.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={dupIdx === 1 ? -1 : undefined}
+                    title={`${assoc.name} — ${assoc.subtitle}`}
+                    aria-label={`${assoc.name}: ${assoc.subtitle}`}
+                    className="group flex h-[78px] min-w-[152px] shrink-0 items-center justify-center rounded-xl border border-[#e3edf7] bg-white px-5 py-3 shadow-[0_2px_10px_-6px_rgba(23,53,96,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D98216]/45 hover:shadow-[0_10px_22px_-12px_rgba(23,53,96,0.28)]"
+                  >
+                    <img
+                      src={assetPath(assoc.logo)}
+                      alt={`${assoc.name} — ${assoc.subtitle}`}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${assoc.logoClass} w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]`}
+                    />
+                  </a>
+                ))}
               </div>
             ))}
           </div>
@@ -130,19 +162,19 @@ export function Footer() {
 
       {/* 3. Main Deep Midnight Navy Footer (#173560) */}
       <div className="w-full bg-[#173560] text-white/80">
-        <div className="ace-wrap py-14">
+        <div className="ace-wrap pb-5 pt-12">
           {/* Top Row: Brand + 4 Link Columns */}
           <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.15fr_1fr_1fr]">
             <div>
               <Link href="/" aria-label="Himalaya Trekking Team">
-                <AceLogo className="h-[58px] w-auto" />
+                <AceLogo className="h-[72px] w-auto" />
               </Link>
-              <p className="mt-3 text-[14.5px] italic text-white/90" style={{ fontFamily: "Georgia, serif" }}>
+              <p className="mt-3 text-[0.9063rem] italic text-white/90" style={{ fontFamily: "Georgia, serif" }}>
                 experience the difference...
               </p>
 
               <div className="mt-7">
-                <p className="mb-2.5 text-[12px] font-semibold text-white">Ask AI about us</p>
+                <p className="mb-2.5 text-[0.75rem] font-semibold text-white">Ask AI about us</p>
                 <div className="flex items-center gap-2">
                   {SITE_INFO.askAiLinks.map((ai) => (
                     <a
@@ -163,8 +195,8 @@ export function Footer() {
 
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
-                <h3 className="mb-4 text-[15px] font-bold text-white">{col.heading}</h3>
-                <ul className="space-y-2.5 text-[14px]">
+                <h3 className="mb-4 text-[0.9375rem] font-bold text-white">{col.heading}</h3>
+                <ul className="space-y-2.5 text-[0.875rem]">
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <Link
@@ -181,61 +213,80 @@ export function Footer() {
           </div>
 
           {/* Middle Trust & Social Band */}
-          <div className="flex flex-col justify-between gap-6 border-y border-white/15 py-6 lg:flex-row lg:items-center">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[13px] font-semibold text-white">Recommended on:</span>
-              {SITE_INFO.recommendedPlatforms.map((plat) => (
-                <a
-                  key={plat.name}
-                  href={plat.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0f2647] px-3 py-1.5 text-[12.5px] font-semibold text-white/90 transition-colors hover:border-[#D98216]"
-                >
-                  {(plat.name === "Tripadvisor" ||
-                    plat.name === "Google" ||
-                    plat.name === "Trustpilot" ||
-                    plat.name === "Exped Review") && (
-                    <PlatformMark
-                      platform={plat.name as "Tripadvisor" | "Google" | "Trustpilot" | "Exped Review"}
-                      className="h-4 w-4"
-                    />
-                  )}
-                  {plat.name}
-                </a>
-              ))}
+          <div className="flex flex-col justify-between gap-5 border-y border-white/15 py-6 lg:flex-row lg:items-center lg:gap-7">
+            <div className="flex min-w-0 flex-1 items-center gap-3.5">
+              <span className="shrink-0 whitespace-nowrap text-[0.875rem] font-bold text-white">
+                Recommended on:
+              </span>
+              <div className="htt-platform-rail flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto pb-1.5 pt-0.5">
+                {SITE_INFO.recommendedPlatforms.map((plat) => {
+                  const isBookmundi = "badgeStyle" in plat && plat.badgeStyle === "bookmundi";
+                  return (
+                    <a
+                      key={plat.name}
+                      href={plat.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`${plat.name} — ${plat.rating} (${plat.count})`}
+                      aria-label={`Recommended on ${plat.name} (${plat.count})`}
+                      className={
+                        isBookmundi
+                          ? "inline-flex h-[48px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-[#6be09a]/35 bg-[#4eb877] px-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-[#43aa6b]"
+                          : "inline-flex h-[48px] shrink-0 items-center justify-center rounded-xl border border-white/12 bg-[#0f2647] px-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D98216] hover:bg-[#132f57]"
+                      }
+                    >
+                      {isBookmundi && (
+                        <span className="text-[0.5313rem] font-bold leading-none tracking-[0.08em] text-white/95 uppercase">
+                          RECOMMENDED ON
+                        </span>
+                      )}
+                      <img
+                        src={assetPath(plat.logo)}
+                        alt={plat.name}
+                        loading="lazy"
+                        decoding="async"
+                        className={`${plat.logoClass} object-contain`}
+                      />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-[13px] font-semibold text-white">Follow us:</span>
-              {SITE_INFO.socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.name}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0f2647] text-white/85 transition-colors hover:border-[#D98216] hover:bg-[#D98216] hover:text-white"
-                >
-                  <ExactSocialIcon name={s.name} className="h-5 w-5" />
-                  <span className="sr-only">{s.name}</span>
-                </a>
-              ))}
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="shrink-0 whitespace-nowrap text-[0.875rem] font-bold text-white">
+                Follow us:
+              </span>
+              <div className="flex items-center gap-2">
+                {SITE_INFO.socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={s.name}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 bg-[#0f2647] text-white transition-colors hover:border-[#D98216] hover:bg-[#D98216] hover:text-white"
+                  >
+                    <ExactSocialIcon name={s.name} className="h-5 w-5" />
+                    <span className="sr-only">{s.name}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Contact, Worldwide Reps & Award Band */}
-          <div className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-[1.05fr_1.75fr_240px]">
+          <div className="grid grid-cols-1 gap-6 py-6 lg:grid-cols-[1.05fr_1.75fr_240px]">
             {/* Head Office + Emergency SOS */}
             <div className="space-y-5">
               <div>
-                <span className="inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[12px] font-bold text-white">
+                <span className="inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[0.75rem] font-bold text-white">
                   {SITE_INFO.headOffice.label}
                 </span>
-                <p className="mt-3 text-[14.5px] font-semibold leading-relaxed text-white">
+                <p className="mt-3 text-[0.9063rem] font-semibold leading-relaxed text-white">
                   {SITE_INFO.headOffice.address}
                 </p>
-                <div className="mt-3 space-y-2 text-[13.5px] text-white/85">
+                <div className="mt-3 space-y-2 text-[0.8438rem] text-white/85">
                   <p className="flex items-start gap-2.5">
                     <FooterPhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#f5b452]" />
                     <span>
@@ -266,11 +317,11 @@ export function Footer() {
               </div>
 
               <div className="rounded-2xl border border-white/15 bg-[#0f2647] p-4">
-                <p className="flex items-center gap-2 text-[13px] font-bold text-white">
+                <p className="flex items-center gap-2 text-[0.8125rem] font-bold text-white">
                   <FooterSosIcon className="h-5 w-5 shrink-0 text-[#f5b452]" />
                   {SITE_INFO.emergencySos.label}
                 </p>
-                <div className="mt-2 space-y-1 pl-6 text-[13px] text-white/80">
+                <div className="mt-2 space-y-1 pl-6 text-[0.8125rem] text-white/80">
                   <p>
                     WhatsApp:{" "}
                     <a
@@ -294,7 +345,7 @@ export function Footer() {
 
             {/* Worldwide Representatives Grid */}
             <div>
-              <h3 className="mb-4 text-[15px] font-bold text-white">
+              <h3 className="mb-4 text-[0.9375rem] font-bold text-white">
                 Speak with our worldwide representative
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -307,18 +358,18 @@ export function Footer() {
                     className="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-[#0f2647] p-3.5 transition-colors hover:border-[#D98216]"
                   >
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[14px] font-bold text-white ring-2 ring-[#D98216]"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[0.875rem] font-bold text-white ring-2 ring-[#D98216]"
                       style={{ backgroundColor: rep.accentBg }}
                     >
                       {rep.initials}
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[14px] font-bold text-white">
+                      <div className="flex items-center gap-1.5 text-[0.875rem] font-bold text-white">
                         <span>{rep.name}</span>
                         <FlagIcon code={rep.countryCode} className="h-3.5 w-4 shrink-0" />
                         <span className="truncate font-normal text-white/70">{rep.country}</span>
                       </div>
-                      <span className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-white">
                         {rep.channel === "WhatsApp" ? (
                           <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         ) : (
@@ -332,43 +383,46 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Tripadvisor Best of the Best 2026 Laurel Award Card */}
+            {/* Tripadvisor Travelers' Choice Best of the Best 2026 Award */}
             <a
               href={SITE_INFO.recommendedPlatforms[0].href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-[#0f2647] p-6 text-center transition-transform hover:-translate-y-0.5 hover:border-[#D98216]"
+              aria-label="Tripadvisor Travelers' Choice 2026 Best of the Best"
+              className="flex items-center justify-center p-2 transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <span className="text-[19px] font-bold leading-tight text-white">
-                Travelers&apos; Choice
-              </span>
-              <svg viewBox="0 0 120 74" className="my-3 h-16 w-28" aria-hidden="true">
-                <path d="M22 56 C10 42 12 20 26 10" fill="none" stroke="#f5b452" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="4 5" />
-                <path d="M98 56 C110 42 108 20 94 10" fill="none" stroke="#f5b452" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="4 5" />
-                <circle cx="48" cy="36" r="14" fill="#ffffff" />
-                <circle cx="72" cy="36" r="14" fill="#ffffff" />
-                <circle cx="48" cy="36" r="6" fill="#173560" />
-                <circle cx="72" cy="36" r="6" fill="#173560" />
-                <circle cx="48" cy="36" r="2.2" fill="#ffffff" />
-                <circle cx="72" cy="36" r="2.2" fill="#ffffff" />
-                <polygon points="60,42 54,52 66,52" fill="#ffffff" />
-              </svg>
-              <span className="text-[16px] font-extrabold text-[#f5b452]">2026</span>
-              <span className="mt-1 text-[16px] font-bold text-white">Best of the Best</span>
+              <img
+                src={assetPath("/images/travelers-choice-2026.png")}
+                alt="Tripadvisor Travelers' Choice 2026 Best of the Best"
+                width={190}
+                height={230}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-[176px] object-contain lg:w-[190px]"
+              />
             </a>
           </div>
 
           {/* Bottom Legal Bar */}
-          <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-[13px] text-white/65 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-4 text-[0.8125rem] text-white/65 sm:flex-row sm:items-center">
             <p>{SITE_INFO.legal.copyright}</p>
             <a
               href={SITE_INFO.legal.co2CertUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0f2647] px-3.5 py-1.5 text-[12px] font-semibold text-white/90 hover:border-[#34E0A1]"
+              title="CO2 Neutral Website — Websites supporting climate projects"
+              aria-label="CO2 Neutral Website certificate"
+              className="inline-flex items-center transition-transform duration-200 hover:-translate-y-0.5 sm:mr-1 lg:mr-5"
             >
-              <Leaf className="h-4 w-4 text-[#34E0A1]" />
-              CO2 Neutral Website
+              <img
+                src={assetPath("/images/platforms/co2-neutral-website.svg")}
+                alt="CO2 Neutral Website — Websites supporting climate projects"
+                width={198}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-auto object-contain sm:h-16"
+              />
             </a>
           </div>
         </div>

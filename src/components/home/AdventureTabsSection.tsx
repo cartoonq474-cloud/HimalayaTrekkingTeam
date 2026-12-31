@@ -91,7 +91,7 @@ export function AdventureTabsSection() {
                   setProgress(38);
                   railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                 }}
-                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-all ${
+                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[0.875rem] font-semibold transition-all ${
                   active
                     ? "bg-[#D98216] text-white shadow-[0_8px_18px_-6px_rgba(9,24,48,0.5)]"
                     : "border border-white/25 bg-white/12 text-white hover:bg-white/20"

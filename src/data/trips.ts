@@ -12,12 +12,21 @@ export interface TripDeparture {
 export interface TripItineraryDay {
   day: number;
   title: string;
+  route?: string;
   description: string;
   maxAltitude: string;
-  overnight: string;
+  maxAltitudeM?: number;
+  overnight?: string;
   meals: string;
   distance?: string;
   duration?: string;
+  flight?: string;
+  drive?: string;
+  photos?: string[];
+  note?: {
+    title: string;
+    body: string;
+  };
 }
 
 export interface TripGroupDiscount {
@@ -66,156 +75,254 @@ const EBC_ITINERARY: TripItineraryDay[] = [
   {
     day: 1,
     title: "Arrival in Kathmandu (1,400 m / 4,593 ft)",
+    route: "Kathmandu",
     description:
       "Upon landing at Tribhuvan International Airport, an Himalaya Trekking Team representative welcomes you and transfers you to your 3-star hotel in Thamel. Attend a pre-trek orientation briefing with your lead guide and review gear requirements.",
-    maxAltitude: "1,400 m / 4,593 ft",
+    maxAltitude: "Kathmandu (1,400 m / 4,593 ft)",
+    maxAltitudeM: 1400,
+    drive: "30 mins airport transfer",
     overnight: "Hotel in Kathmandu",
-    meals: "Welcome dinner",
-    distance: "Airport transfer",
-    duration: "30 mins drive",
+    meals: "Welcome dinner included",
+    photos: [
+      "/images/kathmandu-heritage.jpg",
+      "/images/nepal-stupa.jpg",
+      "/images/luxury-lodge.jpg",
+    ],
   },
   {
     day: 2,
     title: "Flight to Lukla (2,860 m) and trek to Phakding (2,610 m)",
+    route: "Lukla – Phakding",
     description:
       "Take an exhilarating mountain flight to Tenzing-Hillary Airport in Lukla (or via Manthali/Ramechhap during peak months). Meet your porter crew and begin walking gently downhill past Sherpa villages, mani walls, and suspension bridges over the Dudh Koshi River to Phakding.",
-    maxAltitude: "2,860 m / 9,383 ft",
-    overnight: "Teahouse in Phakding",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Lukla (2,860 m / 9,383 ft)",
+    maxAltitudeM: 2860,
+    flight: "35 mins from Kathmandu or 20 mins from Manthali",
+    drive: "4–5 hrs (if flight operates from Manthali)",
+    duration: "3–4 hrs",
     distance: "8 km / 5 mi",
-    duration: "3–4 hours",
+    overnight: "Teahouse in Phakding",
+    meals: "Breakfast, lunch and dinner included",
+    note: {
+      title: "Helicopter Option",
+      body: "During peak trekking months (March–May and October–November), regular Lukla flights often reroute through Manthali (Ramechhap). You can upgrade to a direct Kathmandu–Lukla shared or private helicopter flight to skip the early morning highway drive.",
+    },
+    photos: [
+      "/images/everest-heli.jpg",
+      "/images/ebc-trek.jpg",
+      "/images/hero-ama-dablam.jpg",
+    ],
   },
   {
     day: 3,
     title: "Trek from Phakding to Namche Bazaar (3,440 m)",
+    route: "Phakding – Namche Bazaar",
     description:
       "Follow the roaring Dudh Koshi river through fragrant pine forests, enter Sagarmatha National Park at Monjo, cross the iconic Hillary Suspension Bridge, and climb steadily up Namche Hill with your first glimpse of Mount Everest along the way.",
-    maxAltitude: "3,440 m / 11,286 ft",
-    overnight: "Teahouse in Namche Bazaar",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Namche Bazaar (3,440 m / 11,286 ft)",
+    maxAltitudeM: 3440,
+    duration: "6–7 hrs",
     distance: "10.5 km / 6.5 mi",
-    duration: "6–7 hours",
+    overnight: "Teahouse in Namche Bazaar",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/ebc-trek.jpg",
+      "/images/solo-female-trekker.jpg",
+      "/images/hero-ama-dablam.jpg",
+    ],
   },
   {
     day: 4,
     title: "Acclimatization day in Namche Bazaar – Hike to Hotel Everest View (3,880 m)",
+    route: "Namche Bazaar – Hotel Everest View (round trip)",
     description:
       "Essential acclimatization day following the 'climb high, sleep low' principle. Hike above Namche to the Syangboche ridge and Hotel Everest View for panoramic vistas of Everest, Lhotse, Nuptse, and Ama Dablam, plus optional visit to Khumjung village.",
-    maxAltitude: "3,880 m / 12,730 ft",
-    overnight: "Teahouse in Namche Bazaar",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Hotel Everest View (3,880 m / 12,730 ft)",
+    maxAltitudeM: 3880,
+    duration: "4–5 hrs",
     distance: "5 km / 3.1 mi",
-    duration: "4–5 hours",
+    overnight: "Teahouse in Namche Bazaar",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/hero-ama-dablam.jpg",
+      "/images/luxury-lodge.jpg",
+      "/images/ebc-trek.jpg",
+    ],
   },
   {
     day: 5,
     title: "Trek from Namche Bazaar to Tengboche (3,860 m)",
+    route: "Namche Bazaar – Tengboche",
     description:
       "Traverse a scenic balcony trail high above the Dudh Koshi before descending to Phunki Tenga for lunch. Climb steadily through rhododendron woods to Tengboche Monastery, the spiritual heart of the Khumbu beneath Ama Dablam.",
-    maxAltitude: "3,860 m / 12,664 ft",
-    overnight: "Teahouse in Tengboche",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Tengboche (3,860 m / 12,664 ft)",
+    maxAltitudeM: 3860,
+    duration: "5–6 hrs",
     distance: "9.5 km / 5.9 mi",
-    duration: "5–6 hours",
+    overnight: "Teahouse in Tengboche",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/nepal-stupa.jpg",
+      "/images/hero-ama-dablam.jpg",
+      "/images/langtang-ridge.jpg",
+    ],
   },
   {
     day: 6,
     title: "Trek from Tengboche to Dingboche (4,410 m)",
+    route: "Tengboche – Dingboche",
     description:
       "Descend through birch and conifer forest to Debuche, cross the Imja Khola, pass Pangboche village, and emerge above the treeline into wind-swept alpine pastures framed by stone-walled barley fields in Dingboche.",
-    maxAltitude: "4,410 m / 14,468 ft",
-    overnight: "Teahouse in Dingboche",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Dingboche (4,410 m / 14,468 ft)",
+    maxAltitudeM: 4410,
+    duration: "5–6 hrs",
     distance: "11 km / 6.8 mi",
-    duration: "5–6 hours",
+    overnight: "Teahouse in Dingboche",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/manaslu-trek.jpg",
+      "/images/hero-ama-dablam.jpg",
+      "/images/ebc-trek.jpg",
+    ],
   },
   {
     day: 7,
     title: "Acclimatization day in Dingboche – Hike to Nagarjun Hill (5,100 m)",
+    route: "Dingboche – Nagarjun Hill (round trip)",
     description:
       "Second structured acclimatization day. Climb the steep ridge of Nagarjun Hill above Dingboche for extraordinary views of Makalu, Island Peak, Ama Dablam, and the Imja Valley before descending to rest and hydrate.",
-    maxAltitude: "5,100 m / 16,732 ft",
-    overnight: "Teahouse in Dingboche",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Nagarjun Hill (5,100 m / 16,732 ft)",
+    maxAltitudeM: 5100,
+    duration: "4–5 hrs",
     distance: "4.5 km / 2.8 mi",
-    duration: "4–5 hours",
+    overnight: "Teahouse in Dingboche",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/peak-climbing.jpg",
+      "/images/hero-ama-dablam.jpg",
+      "/images/langtang-ridge.jpg",
+    ],
   },
   {
     day: 8,
     title: "Trek from Dingboche to Lobuche (4,910 m)",
+    route: "Dingboche – Lobuche",
     description:
       "Walk across alpine tundra to Thukla (Dughla) for lunch, then ascend the steep terminal moraine of the Khumbu Glacier to Thukla Pass, pausing at the solemn mountaineers' memorials before continuing gently to Lobuche.",
-    maxAltitude: "4,910 m / 16,108 ft",
-    overnight: "Teahouse in Lobuche",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Lobuche (4,910 m / 16,108 ft)",
+    maxAltitudeM: 4910,
+    duration: "5–6 hrs",
     distance: "8.5 km / 5.3 mi",
-    duration: "5–6 hours",
+    overnight: "Teahouse in Lobuche",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/ebc-trek.jpg",
+      "/images/peak-climbing.jpg",
+      "/images/manaslu-trek.jpg",
+    ],
   },
   {
     day: 9,
     title: "Trek to Gorakshep (5,164 m) and Everest Base Camp (5,364 m)",
+    route: "Lobuche – Everest Base Camp – Gorakshep",
     description:
       "Follow the rocky moraine ridge beside the Khumbu Glacier to Gorakshep for lunch. Continue along undulating glacial terrain to stand at the legendary Everest Base Camp beneath the towering Khumbu Icefall, then return to Gorakshep for the night.",
-    maxAltitude: "5,364 m / 17,598 ft",
-    overnight: "Teahouse in Gorakshep",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Everest Base Camp (5,364 m / 17,598 ft)",
+    maxAltitudeM: 5364,
+    duration: "7–8 hrs",
     distance: "12 km / 7.5 mi",
-    duration: "7–8 hours",
+    overnight: "Teahouse in Gorakshep",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/ebc-trek.jpg",
+      "/images/peak-climbing.jpg",
+      "/images/everest-heli.jpg",
+    ],
   },
   {
     day: 10,
     title: "Sunrise hike to Kala Patthar (5,555 m) and trek down to Pheriche (4,240 m)",
+    route: "Gorakshep – Kala Patthar – Pheriche",
     description:
       "Pre-dawn ascent to Kala Patthar (5,555 m), the highest point of the trek, for an unforgettable sunrise illuminating the entire summit pyramid of Mount Everest, Nuptse, Changtse, and Pumori. Descend to Gorakshep for breakfast and trek down to Pheriche.",
-    maxAltitude: "5,555 m / 18,225 ft",
-    overnight: "Teahouse in Pheriche",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Kala Patthar (5,555 m / 18,225 ft)",
+    maxAltitudeM: 5555,
+    duration: "7–8 hrs",
     distance: "15 km / 9.3 mi",
-    duration: "7–8 hours",
+    overnight: "Teahouse in Pheriche",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/hero-ama-dablam.jpg",
+      "/images/ebc-trek.jpg",
+      "/images/peak-climbing.jpg",
+    ],
   },
   {
     day: 11,
     title: "Trek from Pheriche to Namche Bazaar (3,440 m)",
+    route: "Pheriche – Namche Bazaar",
     description:
       "Enjoy noticeably thicker air as you retrace the trail down through Pangboche, Tengboche, and Phunki Tenga back to vibrant Namche Bazaar for hot showers and celebratory bakery treats.",
-    maxAltitude: "4,240 m / 13,910 ft",
-    overnight: "Teahouse in Namche Bazaar",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Pheriche (4,240 m / 13,910 ft)",
+    maxAltitudeM: 4240,
+    duration: "6–7 hrs",
     distance: "19.5 km / 12.1 mi",
-    duration: "6–7 hours",
+    overnight: "Teahouse in Namche Bazaar",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/solo-female-trekker.jpg",
+      "/images/langtang-ridge.jpg",
+      "/images/ebc-trek.jpg",
+    ],
   },
   {
     day: 12,
     title: "Trek from Namche Bazaar to Lukla (2,860 m)",
+    route: "Namche Bazaar – Lukla",
     description:
       "Your final day on the Khumbu trail descends Namche Hill, recrosses the suspension bridges through Monjo and Phakding, and finishes with a final gentle climb into Lukla for a celebratory evening with your guide and porter crew.",
-    maxAltitude: "3,440 m / 11,286 ft",
-    overnight: "Teahouse in Lukla",
-    meals: "Breakfast, Lunch, Dinner",
+    maxAltitude: "Namche Bazaar (3,440 m / 11,286 ft)",
+    maxAltitudeM: 3440,
+    duration: "6–7 hrs",
     distance: "18.5 km / 11.5 mi",
-    duration: "6–7 hours",
+    overnight: "Teahouse in Lukla",
+    meals: "Breakfast, lunch and dinner included",
+    photos: [
+      "/images/ebc-trek.jpg",
+      "/images/community-sambhav.jpg",
+      "/images/everest-heli.jpg",
+    ],
   },
   {
     day: 13,
     title: "Flight back to Kathmandu or Manthali/Ramechhap from Lukla and transfer to hotel",
+    route: "Lukla – Kathmandu",
     description:
       "Morning mountain flight back from Lukla to Kathmandu (or Manthali with scenic drive to Kathmandu). Relax at your hotel, explore Thamel for souvenirs, and join Himalaya Trekking Team for a farewell Nepalese dinner.",
-    maxAltitude: "2,860 m / 9,383 ft",
+    maxAltitude: "Lukla (2,860 m / 9,383 ft)",
+    flight: "35 mins to Kathmandu or 20 mins to Manthali",
+    drive: "4–5 hrs (if landing at Manthali)",
     overnight: "Hotel in Kathmandu",
-    meals: "Breakfast, Farewell dinner",
-    distance: "35 min flight",
-    duration: "Half day",
+    meals: "Breakfast and farewell dinner included",
+    note: {
+      title: "Helicopter Option",
+      body: "Prefer a direct return to Kathmandu without the Manthali highway transfer? Ask our Kathmandu operations desk to arrange a shared or charter helicopter flight straight from Lukla to Tribhuvan International Airport.",
+    },
+    photos: [
+      "/images/everest-heli.jpg",
+      "/images/kathmandu-heritage.jpg",
+      "/images/nepal-stupa.jpg",
+    ],
   },
   {
     day: 14,
     title: "Transfer to the International Airport for your final departure",
+    route: "Kathmandu",
     description:
       "After breakfast, an Himalaya Trekking Team airport representative transfers you to Tribhuvan International Airport approximately 3 hours prior to your international flight.",
-    maxAltitude: "1,400 m / 4,593 ft",
-    overnight: "Departure",
-    meals: "Breakfast",
-    distance: "Airport transfer",
-    duration: "30 mins drive",
+    maxAltitude: "Kathmandu (1,400 m / 4,593 ft)",
+    drive: "30 mins airport transfer",
+    meals: "Breakfast included",
   },
 ];
 
@@ -234,89 +341,253 @@ const EBC_DEPARTURES: TripDeparture[] = [
 
 export const EBC_PACKING_LIST = [
   {
-    category: "General",
+    category: "General (Essential Gear)",
     items: [
-      { name: "80L Duffel Bag (for porter)", qty: "1 pc", note: "Complimentary Himalaya Trekking Team duffel bag provided" },
-      { name: "30–35L Daypack with rain cover", qty: "1 pc", note: "For daily water, layers, camera, and essentials" },
-      { name: "Four-season Sleeping Bag (-15°C to -20°C)", qty: "1 pc", note: "Available for rent in Kathmandu (USD 35)" },
+      {
+        name: "80L Duffel Bag (for porter)",
+        qty: "1 pc",
+        note: "Complimentary 80-liter Himalaya Trekking Team duffel bag provided at your Kathmandu briefing (yours to keep).",
+      },
+      {
+        name: "30–35L Daypack with rain cover",
+        qty: "1 pc",
+        note: "Comfortable waist-belt pack for carrying daily water, extra layers, camera, and valuables.",
+      },
+      {
+        name: "Four-season Sleeping Bag (-15°C to -20°C)",
+        qty: "1 pc",
+        note: "Essential for chilly high-altitude teahouses above 4,000 m. Available for rent in Kathmandu at USD 35.",
+      },
+      {
+        name: "Adjustable trekking poles",
+        qty: "1 pair",
+        note: "Lightweight collapsible poles reduce knee strain on steep ascents and descents.",
+      },
+      {
+        name: "Dry bags / Ziploc pouches",
+        qty: "1 set",
+        note: "Keep electronics, spare clothes, and documents dry inside your duffel and daypack.",
+      },
     ],
   },
   {
     category: "Head",
     items: [
-      { name: "Warm fleece or wool beanie", qty: "1 pc" },
-      { name: "Sun hat / wide-brimmed cap", qty: "1 pc" },
-      { name: "UV-protection glacier sunglasses", qty: "1 pc" },
-      { name: "Neck gaiter / Buff", qty: "2 pcs" },
-      { name: "Headlamp with spare batteries", qty: "1 pc" },
+      {
+        name: "Warm fleece or wool beanie",
+        qty: "1 pc",
+        note: "Covers your ears during crisp early-morning starts and at high camps.",
+      },
+      {
+        name: "Sun hat / wide-brimmed cap",
+        qty: "1 pc",
+        note: "Protects face and neck from intense high-altitude UV exposure on exposed ridges.",
+      },
+      {
+        name: "UV-protection glacier sunglasses",
+        qty: "1 pc",
+        note: "Category 3 or 4 polarized lenses to prevent snow glare and wind irritation.",
+      },
+      {
+        name: "Neck gaiter / Buff",
+        qty: "2 pcs",
+        note: "Versatile shield against trail dust, cold valley winds, and sunburn.",
+      },
+      {
+        name: "Headlamp with spare batteries",
+        qty: "1 pc",
+        note: "Mandatory for the pre-dawn Kala Patthar sunrise climb and power outages in teahouses.",
+      },
     ],
   },
   {
     category: "Upper Body",
     items: [
-      { name: "Moisture-wicking thermal base layers", qty: "2–3 pcs" },
-      { name: "Insulated fleece mid-layer jacket", qty: "1 pc" },
-      { name: "Warm expedition down jacket", qty: "1 pc", note: "Available for rent in Kathmandu (USD 35)" },
-      { name: "Waterproof & windproof Gore-Tex hardshell", qty: "1 pc" },
+      {
+        name: "Moisture-wicking thermal base layers",
+        qty: "2–3 pcs",
+        note: "Merino wool or synthetic long-sleeve tops that dry fast and resist odor.",
+      },
+      {
+        name: "Insulated fleece mid-layer jacket",
+        qty: "1 pc",
+        note: "Breathable warmth for brisk mornings and evenings in teahouse dining rooms.",
+      },
+      {
+        name: "Warm expedition down jacket",
+        qty: "1 pc",
+        note: "Hooded 700+ fill down jacket for high camps and Kala Patthar. Available for rent in Kathmandu at USD 35.",
+      },
+      {
+        name: "Waterproof & windproof Gore-Tex hardshell",
+        qty: "1 pc",
+        note: "Breathable outer shell with pit zips to block icy Khumbu winds and sudden snow squalls.",
+      },
     ],
   },
   {
     category: "Lower Body",
     items: [
-      { name: "Thermal base leggings", qty: "2 pcs" },
-      { name: "Quick-dry trekking trousers", qty: "2 pcs" },
-      { name: "Fleece-lined trekking pants (for high altitude)", qty: "1 pc" },
-      { name: "Waterproof shell over-trousers", qty: "1 pc" },
+      {
+        name: "Thermal base leggings",
+        qty: "2 pcs",
+        note: "Merino or synthetic leggings for layering under trekking pants and sleeping warm.",
+      },
+      {
+        name: "Quick-dry trekking trousers",
+        qty: "2 pcs",
+        note: "Lightweight, articulated hiking pants for lower and mid-elevation trail days.",
+      },
+      {
+        name: "Fleece-lined trekking pants",
+        qty: "1 pc",
+        note: "Extra wind protection and warmth for Lobuche, Gorakshep, and Kala Patthar.",
+      },
+      {
+        name: "Waterproof shell over-trousers",
+        qty: "1 pc",
+        note: "Side-zip waterproof pants that pull on easily over boots in rain or snow.",
+      },
     ],
   },
   {
     category: "Hand",
     items: [
-      { name: "Lightweight merino/fleece liner gloves", qty: "1 pair" },
-      { name: "Insulated waterproof mountaineering gloves", qty: "1 pair" },
+      {
+        name: "Lightweight merino/fleece liner gloves",
+        qty: "1 pair",
+        note: "Great for brisk morning walks and operating your phone or camera without bare hands.",
+      },
+      {
+        name: "Insulated waterproof mountaineering gloves",
+        qty: "1 pair",
+        note: "Windproof outer gloves or mittens for sub-zero temperatures above 4,500 m.",
+      },
     ],
   },
   {
     category: "Footwear",
     items: [
-      { name: "Broken-in waterproof ankle-support hiking boots", qty: "1 pair" },
-      { name: "Merino wool trekking socks", qty: "4–5 pairs" },
-      { name: "Thermal summit socks (Kala Patthar morning)", qty: "1 pair" },
-      { name: "Camp shoes / lightweight sandals", qty: "1 pair" },
-      { name: "Microspikes (recommended Nov–Mar)", qty: "1 pair" },
+      {
+        name: "Broken-in waterproof ankle-support hiking boots",
+        qty: "1 pair",
+        note: "Sturdy vibram-soled boots worn in well before your trip to prevent blisters.",
+      },
+      {
+        name: "Merino wool trekking socks",
+        qty: "4–5 pairs",
+        note: "Cushioned mid-weight hiking socks that wick sweat and keep feet dry.",
+      },
+      {
+        name: "Thermal summit socks",
+        qty: "1 pair",
+        note: "Heavyweight wool socks reserved for Kala Patthar sunrise and cold nights.",
+      },
+      {
+        name: "Camp shoes / lightweight sandals",
+        qty: "1 pair",
+        note: "Comfortable slip-on shoes or trainers for relaxing in teahouses after trekking.",
+      },
+      {
+        name: "Microspikes",
+        qty: "1 pair",
+        note: "Recommended for icy or packed-snow sections between November and March.",
+      },
     ],
   },
   {
-    category: "Undergarments",
+    category: "Undergarments and Sleeping Clothes",
     items: [
-      { name: "Breathable quick-dry underwear", qty: "5–6 pairs" },
-      { name: "Sports bras (as needed)", qty: "2–3 pcs" },
+      {
+        name: "Breathable quick-dry underwear",
+        qty: "5–6 pairs",
+        note: "Moisture-wicking synthetic or merino pairs (avoid cotton on the trail).",
+      },
+      {
+        name: "Sports bras",
+        qty: "2–3 pcs",
+        note: "Comfortable, chafe-free breathable support for multi-day hiking.",
+      },
+      {
+        name: "Dedicated warm sleepwear set",
+        qty: "1 set",
+        note: "Clean thermal top and bottom kept dry strictly for sleeping in teahouses.",
+      },
     ],
   },
   {
-    category: "Personal First Aid",
+    category: "Personal First Aid and Toiletries",
     items: [
-      { name: "Personal prescription medications", qty: "As needed" },
-      { name: "Blister plasters & leukotape", qty: "1 kit" },
-      { name: "SPF 50+ sunscreen & SPF lip balm", qty: "1 set" },
-      { name: "Oral rehydration salts (electrolytes)", qty: "10 sachets" },
+      {
+        name: "Personal prescription medications",
+        qty: "As needed",
+        note: "Pack in original labeled containers inside your daypack (including altitude meds if prescribed).",
+      },
+      {
+        name: "Blister plasters & leukotape",
+        qty: "1 kit",
+        note: "Apply early at the first hint of a hot spot on heels or toes.",
+      },
+      {
+        name: "SPF 50+ sunscreen & SPF lip balm",
+        qty: "1 set",
+        note: "High-altitude UV radiation is intense even on overcast days.",
+      },
+      {
+        name: "Oral rehydration salts (electrolytes)",
+        qty: "10 sachets",
+        note: "Helps maintain hydration and energy at elevation.",
+      },
+      {
+        name: "Biodegradable soap, wet wipes & hand sanitizer",
+        qty: "1 set",
+        note: "Quick-dry travel towel and toiletries for mountain teahouse stops.",
+      },
     ],
   },
   {
     category: "Other Essentials",
     items: [
-      { name: "Reusable 1L water bottles (Nalgene/insulated)", qty: "2 pcs", note: "Filled via our Katadyn filtration system" },
-      { name: "Adjustable trekking poles", qty: "1 pair" },
-      { name: "Power bank (10,000–20,000 mAh)", qty: "1 pc" },
-      { name: "Passport, visa, insurance copy & passport photos", qty: "1 set" },
+      {
+        name: "Reusable 1L water bottles (Nalgene/insulated)",
+        qty: "2 pcs",
+        note: "Refilled daily via our Katadyn filtration system; double as a hot-water bottle at night.",
+      },
+      {
+        name: "Power bank (10,000–20,000 mAh)",
+        qty: "1 pc",
+        note: "Cold batteries drain quickly above 4,000 m; keep your power bank inside your sleeping bag.",
+      },
+      {
+        name: "Passport, visa, insurance copy & passport photos",
+        qty: "1 set",
+        note: "Keep hard copies and offline digital backups for trekking permits and domestic flights.",
+      },
+      {
+        name: "Nepali Rupees cash (small denominations)",
+        qty: "1 set",
+        note: "For Wi-Fi, device charging, hot showers, snacks, and crew tips along the trail.",
+      },
     ],
   },
   {
     category: "Optional Items",
     items: [
-      { name: "Camera & extra cold-weather batteries", qty: "1 set" },
-      { name: "Quick-dry travel towel & wet wipes", qty: "1 set" },
-      { name: "Kindle / journal / playing cards", qty: "Optional" },
+      {
+        name: "Camera & extra cold-weather batteries",
+        qty: "1 set",
+        note: "Carry spare batteries in an inner pocket close to body heat.",
+      },
+      {
+        name: "Favorite trail snacks & energy bars",
+        qty: "As needed",
+        note: "Nuts, dried fruit, and chocolate bars for quick energy between teahouses.",
+      },
+      {
+        name: "Kindle, journal, or playing cards",
+        qty: "Optional",
+        note: "Great for relaxed afternoons and evenings in mountain teahouse dining halls.",
+      },
     ],
   },
 ];
@@ -564,7 +835,7 @@ function buildGenericItinerary(seed: TripSeed): TripItineraryDay[] {
   const days: TripItineraryDay[] = [];
   const total = Math.max(1, Math.min(seed.days, 12));
   for (let i = 1; i <= total; i++) {
-    let title = `Day ${String(i).padStart(2, "0")}: Trail & exploration along ${seed.title}`;
+    let title = `Trail & exploration along ${seed.title}`;
     let desc = `Guided stage of ${seed.title} with our local Himalaya Trekking Team crew, paced for comfort, photography, and acclimatization. Detailed custom day-by-day schedule available on request.`;
     if (i === 1) {
       title = seed.days === 1 ? `${seed.title} — Full Day Experience` : `Arrival in ${seed.dest === "Bhutan" ? "Paro" : "Kathmandu"} & Trip Briefing`;
@@ -579,13 +850,15 @@ function buildGenericItinerary(seed: TripSeed): TripItineraryDay[] {
       title = `Highlight Day — High Point / Core Destination (${(seed.altM ?? 3800).toLocaleString()} m)`;
       desc = `Reach the signature viewpoint or cultural centerpiece of ${seed.title}, with generous time for views, photos, and celebration.`;
     }
+    const isDeparture = i === total && seed.days > 1;
     days.push({
       day: i,
       title,
       description: desc,
       maxAltitude: `${(seed.altM ?? 3500).toLocaleString()} m`,
-      overnight: i === total ? "Departure" : seed.activities.some((a) => a.includes("luxury")) ? "Luxury Lodge / 5-Star Hotel" : "Vetted Teahouse / Hotel",
-      meals: "Breakfast, Lunch, Dinner (on trek)",
+      duration: isDeparture ? undefined : (seed.diff ?? 3) >= 4 ? "5–7 hrs" : "4–6 hrs",
+      overnight: isDeparture ? undefined : seed.activities.some((a) => a.includes("luxury")) ? "Luxury Lodge / 5-Star Hotel" : "Vetted Teahouse / Hotel",
+      meals: isDeparture ? "Breakfast included" : "Breakfast, lunch and dinner included",
     });
   }
   return days;

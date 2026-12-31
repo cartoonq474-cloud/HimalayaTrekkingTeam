@@ -19,8 +19,8 @@ export function TrustPartnerSection() {
 
         {/* Deep Midnight Navy (#173560) Rounded Outer Container */}
         <div className="mt-8 rounded-[24px] border border-white/15 bg-[#173560] p-6 shadow-2xl sm:p-8 lg:p-10">
-          {/* Top 2-Column Row: 443px Video Card Left + Editorial Copy Right */}
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[443px_1fr] lg:gap-11">
+          {/* Top 2-Column Row: 500px Video Card Left + Editorial Copy Right */}
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[500px_1fr] lg:gap-11">
             {/* Video Teaser Card with Floating White Bottom-Left Pill */}
             <button
               type="button"
@@ -36,7 +36,7 @@ export function TrustPartnerSection() {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-              <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[13.5px] font-semibold text-[#173560] shadow-md transition-transform group-hover:scale-[1.02]">
+              <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[0.8438rem] font-semibold text-[#173560] shadow-md transition-transform group-hover:scale-[1.02]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D98216] text-white">
                   <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
                 </span>
@@ -45,7 +45,7 @@ export function TrustPartnerSection() {
             </button>
 
             {/* Right Editorial Intro with Soft Navy Fade + Amber-Underlined Actions */}
-            <div className="text-[15.5px] leading-[1.7] text-white/85">
+            <div className="text-[0.9688rem] leading-[1.7] text-white/85">
               <p>
                 <strong className="font-bold text-white">Himalaya Trekking Team</strong> is a premier,
                 award-winning and trusted local trekking company in Nepal, founded in 2006 by{" "}
@@ -90,10 +90,10 @@ export function TrustPartnerSection() {
                     Criteria.
                   </p>
                   <div>
-                    <h3 className="text-[16px] font-bold text-white">
+                    <h3 className="text-[1rem] font-bold text-white">
                       Our Signature Treks in Nepal
                     </h3>
-                    <p className="mt-1.5 text-[14.5px]">
+                    <p className="mt-1.5 text-[0.9063rem]">
                       Explore{" "}
                       <Link href="/trip/everest-base-camp-trek/" className="text-white underline decoration-[#D98216] decoration-2 underline-offset-2 hover:text-[#f5b452]">
                         Everest Base Camp Trek
@@ -125,14 +125,14 @@ export function TrustPartnerSection() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
-                  className="inline-flex items-center gap-1 border-b-2 border-[#D98216] pb-0.5 text-[14px] font-bold text-white transition-opacity hover:opacity-85"
+                  className="inline-flex items-center gap-1 border-b-2 border-[#D98216] pb-0.5 text-[0.875rem] font-bold text-white transition-opacity hover:opacity-85"
                 >
                   {expanded ? "Read less" : "Read more"}
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
                 </button>
                 <Link
                   href="/about-us/"
-                  className="border-b-2 border-[#D98216] pb-0.5 text-[14px] font-bold text-white transition-opacity hover:opacity-85"
+                  className="border-b-2 border-[#D98216] pb-0.5 text-[0.875rem] font-bold text-white transition-opacity hover:opacity-85"
                 >
                   Read more about us
                 </Link>
@@ -158,10 +158,10 @@ export function TrustPartnerSection() {
                 <text x="22" y="31.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#ffffff">2026</text>
               </svg>
               <div>
-                <h3 className="text-[15px] font-bold text-[#173560]">
+                <h3 className="text-[0.9375rem] font-bold text-[#173560]">
                   Tripadvisor Best of the Best
                 </h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#4b6584]">
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-[#4b6584]">
                   Winner in 2026, 2025, 2024 and 2022. Awarded to less than 1% of experiences
                   worldwide, only company from Nepal.
                 </p>
@@ -178,8 +178,8 @@ export function TrustPartnerSection() {
                 <path d="M8 29c6-8 16-14 28-16-6 9-15 15-26 17z" fill="#D98216" opacity="0.85" />
               </svg>
               <div>
-                <h3 className="text-[15px] font-bold text-[#173560]">Travelife Certified</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#4b6584]">
+                <h3 className="text-[0.9375rem] font-bold text-[#173560]">Travelife Certified</h3>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-[#4b6584]">
                   Meets 200+ sustainability standards, aligned with the Global Sustainable Tourism
                   Council (GSTC).
                 </p>
@@ -198,8 +198,8 @@ export function TrustPartnerSection() {
                 <path d="M26.2 31.1l2 2 3.8-4.2" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <div>
-                <h3 className="text-[15px] font-bold text-[#173560]">Book with Confidence</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#4b6584]">
+                <h3 className="text-[0.9375rem] font-bold text-[#173560]">Book with Confidence</h3>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-[#4b6584]">
                   Flexible travel options, secure payments and support before, during and after your
                   trip.
                 </p>
@@ -222,7 +222,7 @@ export function TrustPartnerSection() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-[16px] font-bold">What our travelers say — Himalaya Trekking Team</h3>
+              <h3 className="text-[1rem] font-bold">What our travelers say — Himalaya Trekking Team</h3>
               <button
                 type="button"
                 aria-label="Close video"

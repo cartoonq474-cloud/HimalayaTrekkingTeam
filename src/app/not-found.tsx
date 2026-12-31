@@ -6,10 +6,10 @@ export default function NotFound() {
       <div className="ace-wrap">
         <div className="htt-sheet flex min-h-[54vh] flex-col items-center justify-center px-6 py-16 text-center">
           <p className="ace-eyebrow-dark">404 · TRAIL NOT FOUND</p>
-          <h1 className="text-[36px] font-bold text-[#173560] sm:text-[44px]">
+          <h1 className="text-[2.25rem] font-bold text-[#173560] sm:text-[2.75rem]">
             We couldn&apos;t find that page
           </h1>
-          <p className="mt-3 max-w-[520px] text-[15.5px] text-[#4b6584]">
+          <p className="mt-3 max-w-[520px] text-[0.9688rem] text-[#4b6584]">
             The trail or article you requested may have moved. Explore our 108+ Himalayan treks and
             tours or view our complete Site Map.
           </p>

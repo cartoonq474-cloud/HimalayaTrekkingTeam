@@ -32,10 +32,10 @@ export default function TeamPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#173560]/90 via-[#173560]/35 to-transparent" />
         <div className="ace-wrap absolute inset-x-0 bottom-8 text-white">
-          <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#f5b452]">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.16em] text-[#f5b452]">
             OUR PEOPLE
           </p>
-          <h1 className="mt-1 text-[34px] font-bold sm:text-[44px]">Meet Our Team</h1>
+          <h1 className="mt-1 text-[2.125rem] font-bold sm:text-[2.75rem]">Meet Our Team</h1>
         </div>
       </section>
 
@@ -50,7 +50,7 @@ export default function TeamPage() {
         />
 
         <div className="flex flex-col justify-between gap-4 pb-8 pt-2 sm:flex-row sm:items-end">
-          <p className="max-w-[620px] text-[16px] leading-relaxed text-[var(--t2ink)]">
+          <p className="max-w-[620px] text-[1rem] leading-relaxed text-[var(--t2ink)]">
             Every Himalaya Trekking Team trek and tour is powered by our dedicated local guides, NMA
             climbing leaders, Kathmandu operations specialists, and worldwide representatives.
           </p>
@@ -62,7 +62,7 @@ export default function TeamPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name"
-              className="h-11 w-full rounded-full border border-[var(--line)] bg-white pl-10 pr-4 text-[14px] focus:border-[#0d0d0d] focus:outline-none"
+              className="h-11 w-full rounded-full border border-[var(--line)] bg-white pl-10 pr-4 text-[0.875rem] focus:border-[#0d0d0d] focus:outline-none"
             />
           </div>
         </div>
@@ -76,17 +76,17 @@ export default function TeamPage() {
                 className="ace-trip-card group flex h-full flex-col overflow-hidden p-5"
               >
                 <div
-                  className="flex aspect-square w-full items-center justify-center rounded-xl text-[36px] font-bold text-white transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="flex aspect-square w-full items-center justify-center rounded-xl text-[2.25rem] font-bold text-white transition-transform duration-300 group-hover:scale-[1.02]"
                   style={{ backgroundColor: member.accentBg }}
                 >
                   {member.initials}
                 </div>
                 <div className="mt-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D98216]">
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#D98216]">
                     {member.department}
                   </span>
-                  <h2 className="mt-1 text-[17px] font-bold text-[#173560]">{member.name}</h2>
-                  <p className="mt-0.5 text-[13.5px] text-[#4b6584]">{member.role}</p>
+                  <h2 className="mt-1 text-[1.0625rem] font-bold text-[#173560]">{member.name}</h2>
+                  <p className="mt-0.5 text-[0.8438rem] text-[#4b6584]">{member.role}</p>
                 </div>
               </Link>
             </li>

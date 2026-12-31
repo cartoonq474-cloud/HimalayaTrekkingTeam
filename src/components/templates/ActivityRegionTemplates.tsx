@@ -31,11 +31,11 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
         {/* Split Hero */}
         <section className="grid grid-cols-1 items-center gap-8 pb-12 pt-2 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div>
-            <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[42px]">
+            <h1 className="text-[2.125rem] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[2.625rem]">
               {activity.title}
             </h1>
-            <p className="mt-4 text-[18px] leading-[1.55] text-[var(--t2ink)]">{activity.lead}</p>
-            <p className="mt-4 text-[15px] leading-[1.7] text-[var(--muted)]">{activity.intro}</p>
+            <p className="mt-4 text-[1.125rem] leading-[1.55] text-[var(--t2ink)]">{activity.lead}</p>
+            <p className="mt-4 text-[0.9375rem] leading-[1.7] text-[var(--muted)]">{activity.intro}</p>
           </div>
           <div className="overflow-hidden rounded-2xl bg-[#1a242c]">
             <img src={assetPath(activity.image)} alt={activity.title} className="aspect-[3/2] w-full object-cover" />
@@ -46,7 +46,7 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
         {showRegionsGrid && (
           <section className="border-t border-[var(--line)] py-12">
             <h2 className="ace-h2-sm">Trekking regions in Nepal</h2>
-            <p className="mt-1.5 text-[15px] text-[var(--muted)]">
+            <p className="mt-1.5 text-[0.9375rem] text-[var(--muted)]">
               Explore Nepal&apos;s iconic and off-the-beaten-path Himalayan regions.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,12 +66,12 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] font-bold text-[#173560]">{reg.name}</h3>
-                      <span className="rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[12px] font-semibold text-[#4b6584]">
+                      <h3 className="text-[1.0625rem] font-bold text-[#173560]">{reg.name}</h3>
+                      <span className="rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#4b6584]">
                         {reg.tripCount} {reg.tripCount === 1 ? "trip" : "trips"}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#4b6584]">
+                    <p className="mt-2 line-clamp-2 text-[0.8438rem] leading-relaxed text-[#4b6584]">
                       {reg.excerpt}
                     </p>
                   </div>
@@ -87,7 +87,7 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
             <h2 className="ace-h2-sm">
               All {activity.shortTitle.toLowerCase()} trips in {activity.country}
             </h2>
-            <span className="text-[14px] font-semibold text-[var(--muted)]">
+            <span className="text-[0.875rem] font-semibold text-[var(--muted)]">
               {trips.length} {trips.length === 1 ? "trip" : "trips"}
             </span>
           </div>
@@ -115,7 +115,7 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
         <section className="border-t border-[var(--line)] py-12">
           <div className="max-w-[820px]">
             <h2 className="ace-h2-sm">{activity.guideTitle}</h2>
-            <div className="mt-4 space-y-4 text-[15.5px] leading-[1.75] text-[var(--t2ink)]">
+            <div className="mt-4 space-y-4 text-[0.9688rem] leading-[1.75] text-[var(--t2ink)]">
               {activity.guideParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -130,11 +130,11 @@ export function ActivityTemplate({ activity }: { activity: ActivityPageData }) {
             <div className="mt-6 max-w-[880px] divide-y divide-[var(--line)] border-y border-[var(--line)]">
               {activity.faqs.map((faq) => (
                 <details key={faq.question} className="group py-4">
-                  <summary className="flex cursor-pointer items-center justify-between text-[16.5px] font-semibold text-[var(--ink)]">
+                  <summary className="flex cursor-pointer items-center justify-between text-[1.0313rem] font-semibold text-[var(--ink)]">
                     {faq.question}
                     <ChevronDown className="h-4 w-4 text-[var(--muted)] transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
+                  <p className="mt-2.5 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -166,11 +166,11 @@ export function RegionTemplate({ region }: { region: RegionPageData }) {
 
         <section className="grid grid-cols-1 items-center gap-8 pb-12 pt-2 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div>
-            <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[42px]">
+            <h1 className="text-[2.125rem] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[2.625rem]">
               {region.title}
             </h1>
-            <p className="mt-4 text-[18px] leading-[1.55] text-[var(--t2ink)]">{region.lead}</p>
-            <p className="mt-4 text-[15px] leading-[1.7] text-[var(--muted)]">{region.intro}</p>
+            <p className="mt-4 text-[1.125rem] leading-[1.55] text-[var(--t2ink)]">{region.lead}</p>
+            <p className="mt-4 text-[0.9375rem] leading-[1.7] text-[var(--muted)]">{region.intro}</p>
           </div>
           <div className="overflow-hidden rounded-2xl bg-[#1a242c]">
             <img src={assetPath(region.image)} alt={region.title} className="aspect-[3/2] w-full object-cover" />
@@ -180,7 +180,7 @@ export function RegionTemplate({ region }: { region: RegionPageData }) {
         <section className="border-t border-[var(--line)] py-12">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <h2 className="ace-h2-sm">All {region.name.toLowerCase()} treks</h2>
-            <span className="text-[14px] font-semibold text-[var(--muted)]">
+            <span className="text-[0.875rem] font-semibold text-[var(--muted)]">
               {trips.length} {trips.length === 1 ? "trip" : "trips"}
             </span>
           </div>
@@ -207,7 +207,7 @@ export function RegionTemplate({ region }: { region: RegionPageData }) {
         <section className="border-t border-[var(--line)] py-12">
           <div className="max-w-[820px]">
             <h2 className="ace-h2-sm">{region.title}: what to know</h2>
-            <div className="mt-4 space-y-4 text-[15.5px] leading-[1.75] text-[var(--t2ink)]">
+            <div className="mt-4 space-y-4 text-[0.9688rem] leading-[1.75] text-[var(--t2ink)]">
               {region.guideParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -221,11 +221,11 @@ export function RegionTemplate({ region }: { region: RegionPageData }) {
             <div className="mt-6 max-w-[880px] divide-y divide-[var(--line)] border-y border-[var(--line)]">
               {region.faqs.map((faq) => (
                 <details key={faq.question} className="group py-4">
-                  <summary className="flex cursor-pointer items-center justify-between text-[16.5px] font-semibold text-[var(--ink)]">
+                  <summary className="flex cursor-pointer items-center justify-between text-[1.0313rem] font-semibold text-[var(--ink)]">
                     {faq.question}
                     <ChevronDown className="h-4 w-4 text-[var(--muted)] transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
+                  <p className="mt-2.5 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
                 </details>
               ))}
             </div>

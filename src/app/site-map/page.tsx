@@ -32,10 +32,10 @@ export default function SiteMapPage() {
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Site Map" }]} />
 
         <header className="pb-10 pt-2">
-          <h1 className="text-[36px] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[44px]">
+          <h1 className="text-[2.25rem] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[2.75rem]">
             Site Map
           </h1>
-          <p className="mt-2 text-[15.5px] text-[var(--muted)]">
+          <p className="mt-2 text-[0.9688rem] text-[var(--muted)]">
             Complete directory of Himalaya Trekking Team&apos;s destinations, {ALL_TRIPS.length} trips,
             trekking regions, blog guides, and company policies.
           </p>
@@ -45,7 +45,7 @@ export default function SiteMapPage() {
           {/* Company */}
           <section className="border-t border-[var(--line)] pt-8">
             <h2 className="ace-h2-sm">Company ({companyLinks.length})</h2>
-            <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 text-[0.875rem] sm:grid-cols-2 lg:grid-cols-4">
               {companyLinks.map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} className="text-[var(--t2ink)] hover:text-[var(--link)] hover:underline">
@@ -72,13 +72,13 @@ export default function SiteMapPage() {
                     const actTrips = getTripsByActivity(act.slug);
                     return (
                       <div key={act.slug}>
-                        <h3 className="text-[16px] font-bold text-[var(--ink)]">
+                        <h3 className="text-[1rem] font-bold text-[var(--ink)]">
                           <Link href={`/${act.slug}/`} className="hover:text-[var(--link)] hover:underline">
                             {act.title} ({actTrips.length})
                           </Link>
                         </h3>
                         {actTrips.length > 0 && (
-                          <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-3">
+                          <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.8438rem] sm:grid-cols-2 lg:grid-cols-3">
                             {actTrips.map((t) => (
                               <li key={`${act.slug}-${t.slug}`}>
                                 <Link
@@ -97,8 +97,8 @@ export default function SiteMapPage() {
 
                   {dest.slug === "nepal" && (
                     <div>
-                      <h3 className="text-[16px] font-bold text-[var(--ink)]">Treks by region (9)</h3>
-                      <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-3">
+                      <h3 className="text-[1rem] font-bold text-[var(--ink)]">Treks by region (9)</h3>
+                      <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.8438rem] sm:grid-cols-2 lg:grid-cols-3">
                         {REGIONS.map((reg) => (
                           <li key={reg.slug}>
                             <Link
@@ -126,8 +126,8 @@ export default function SiteMapPage() {
             </h2>
             <div className="mt-6 space-y-6">
               <div>
-                <h3 className="text-[16px] font-bold text-[var(--ink)]">Topics ({BLOG_CATEGORIES.length})</h3>
-                <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-4">
+                <h3 className="text-[1rem] font-bold text-[var(--ink)]">Topics ({BLOG_CATEGORIES.length})</h3>
+                <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.8438rem] sm:grid-cols-2 lg:grid-cols-4">
                   {BLOG_CATEGORIES.map((cat) => (
                     <li key={cat.slug}>
                       <Link
@@ -141,10 +141,10 @@ export default function SiteMapPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-[16px] font-bold text-[var(--ink)]">
+                <h3 className="text-[1rem] font-bold text-[var(--ink)]">
                   Featured Articles ({BLOG_ARTICLES.length})
                 </h3>
-                <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.8438rem] sm:grid-cols-2 lg:grid-cols-3">
                   {BLOG_ARTICLES.map((art) => (
                     <li key={art.slug}>
                       <Link

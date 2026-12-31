@@ -18,7 +18,7 @@ interface TripCardProps {
 export function TripCard({ trip, variant = "carousel", hideTripType = false }: TripCardProps) {
   const widthClass =
     variant === "carousel"
-      ? "w-[min(clamp(296px,26vw,336px),calc(100vw-32px))] shrink-0 snap-start"
+      ? "w-[min(clamp(320px,27vw,368px),calc(100vw-32px))] shrink-0 snap-start"
       : "w-full";
 
   return (
@@ -36,7 +36,7 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
             className="ace-card-img h-full w-full object-cover"
           />
           {trip.badge && (
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#D98216] px-3 py-1 text-[12px] font-semibold text-white shadow-sm">
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#D98216] px-3 py-1 text-[0.75rem] font-semibold text-white shadow-sm">
               <CardAwardRibbonIcon className="h-4 w-4" />
               {trip.badge}
             </span>
@@ -47,13 +47,13 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
         <div className="p-4 pb-3">
           {/* Metadata pills */}
           <div className="mb-2.5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-2.5 py-1 text-[12px] font-medium text-[#173560]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-2.5 py-1 text-[0.75rem] font-medium text-[#173560]">
               <CardCalendarIcon className="h-4 w-4 text-[#4b6584]" />
               {trip.days} {trip.days === 1 ? "Day" : "Days"}
             </span>
             {!hideTripType && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-medium ${
                   trip.tripType === "Group & Private"
                     ? "bg-[#dfefe6] text-[#0f6236]"
                     : "bg-[#ede5fb] text-[#6d28d9]"
@@ -66,18 +66,18 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
           </div>
 
           {/* Title */}
-          <h3 className="text-[16px] font-semibold leading-[1.4] text-[#173560] transition-colors group-hover:text-[#0B3150]">
+          <h3 className="text-[1rem] font-semibold leading-[1.4] text-[#173560] transition-colors group-hover:text-[#0B3150]">
             {trip.title}
           </h3>
 
           {/* Extra lines for Find Trips variant */}
           {variant === "finder" && (
             <div className="mt-2.5 space-y-1.5">
-              <p className="text-[13px] text-[#4b6584]">
+              <p className="text-[0.8125rem] text-[#4b6584]">
                 {trip.destination}
                 {trip.region ? ` · ${trip.region}` : ""}
               </p>
-              <div className="flex items-center gap-2 text-[12px] text-[#4b6584]">
+              <div className="flex items-center gap-2 text-[0.75rem] text-[#4b6584]">
                 <div className="flex items-center gap-0.5" aria-label={`Difficulty level ${trip.difficultyLevel} of 5`}>
                   {[1, 2, 3, 4, 5].map((lvl) => (
                     <span
@@ -101,16 +101,16 @@ export function TripCard({ trip, variant = "carousel", hideTripType = false }: T
         <div>
           {trip.priceUsd !== null ? (
             <>
-              <span className="block text-[11px] font-medium text-[#4b6584]">From</span>
+              <span className="block text-[0.6875rem] font-medium text-[#4b6584]">From</span>
               <div className="flex items-baseline gap-1">
-                <span className="text-[18px] font-bold tracking-tight text-[#173560]">
+                <span className="text-[1.125rem] font-bold tracking-tight text-[#173560]">
                   USD {trip.priceUsd.toLocaleString()}
                 </span>
-                <span className="text-[12px] text-[#4b6584]">per person</span>
+                <span className="text-[0.75rem] text-[#4b6584]">per person</span>
               </div>
             </>
           ) : (
-            <span className="inline-block text-[12px] font-bold uppercase tracking-wide text-[#4b6584]">
+            <span className="inline-block text-[0.75rem] font-bold uppercase tracking-wide text-[#4b6584]">
               PRICE ON REQUEST
             </span>
           )}

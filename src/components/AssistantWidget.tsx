@@ -62,8 +62,8 @@ export function AssistantWidget() {
         <div className="w-[min(360px,calc(100vw-32px))] overflow-hidden rounded-2xl border border-[#d4e2f0] bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-[#173560] px-4 py-3.5 text-white">
             <div>
-              <p className="text-[14px] font-bold">Himalaya Trekking Team Assistant</p>
-              <p className="text-[11px] text-[#f5b452]">Local Himalayan Trip Guide</p>
+              <p className="text-[0.875rem] font-bold">Himalaya Trekking Team Assistant</p>
+              <p className="text-[0.6875rem] text-[#f5b452]">Local Himalayan Trip Guide</p>
             </div>
             <button
               type="button"
@@ -82,7 +82,7 @@ export function AssistantWidget() {
                 className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[0.8125rem] leading-relaxed ${
                     m.role === "user"
                       ? "bg-[#0B3150] text-white"
                       : "border border-[#d4e2f0] bg-white text-[#173560]"
@@ -109,7 +109,7 @@ export function AssistantWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about treks, dates, prices..."
-              className="flex-1 rounded-full bg-[#edf4fb] px-3.5 py-2 text-[13px] text-[#173560] placeholder:text-[#4b6584] focus:outline-none"
+              className="flex-1 rounded-full bg-[#edf4fb] px-3.5 py-2 text-[0.8125rem] text-[#173560] placeholder:text-[#4b6584] focus:outline-none"
             />
             <button
               type="submit"
@@ -119,7 +119,7 @@ export function AssistantWidget() {
               <Send className="h-4 w-4" />
             </button>
           </form>
-          <div className="border-t border-[#d4e2f0] bg-white px-4 py-2 text-center text-[11px] text-[#4b6584]">
+          <div className="border-t border-[#d4e2f0] bg-white px-4 py-2 text-center text-[0.6875rem] text-[#4b6584]">
             Need a live specialist?{" "}
             <a
               href={`https://wa.me/9779851233710`}
@@ -133,7 +133,7 @@ export function AssistantWidget() {
         </div>
       ) : (
         !dismissedPrompt && (
-          <div className="hidden items-center gap-2 rounded-2xl border border-[#d4e2f0] bg-white px-4 py-2.5 text-[13px] font-medium text-[#173560] shadow-lg sm:flex">
+          <div className="hidden items-center gap-2 rounded-2xl border border-[#d4e2f0] bg-white px-4 py-2.5 text-[0.8125rem] font-medium text-[#173560] shadow-lg sm:flex">
             <button type="button" onClick={() => setOpen(true)} className="text-left">
               Hi! What can I help you with?
             </button>

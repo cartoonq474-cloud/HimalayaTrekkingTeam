@@ -24,10 +24,10 @@ export default function VideoReviewsPage() {
 
           <header className="max-w-[740px] pb-8 pt-1">
             <p className="ace-eyebrow-dark">TRAVELER STORIES</p>
-          <h1 className="text-[36px] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[44px]">
+          <h1 className="text-[2.25rem] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[2.75rem]">
             Traveler Video Reviews
           </h1>
-          <p className="mt-2 text-[16px] text-[var(--muted)]">
+          <p className="mt-2 text-[1rem] text-[var(--muted)]">
             Hear directly from trekkers and groups who completed Everest Base Camp, Annapurna Base
             Camp, Manaslu Circuit, and Mardi Himal with Himalaya Trekking Team.
           </p>
@@ -51,12 +51,12 @@ export default function VideoReviewsPage() {
                 </span>
               </button>
               <div className="p-4">
-                <h2 className="line-clamp-1 text-[15px] font-bold text-[var(--ink)]">
+                <h2 className="line-clamp-1 text-[0.9375rem] font-bold text-[var(--ink)]">
                   {item.traveler}
                 </h2>
                 <Link
                   href={`/trip/${item.tripSlug}/`}
-                  className="mt-1 block text-[13px] text-[var(--link)] hover:underline"
+                  className="mt-1 block text-[0.8125rem] text-[var(--link)] hover:underline"
                 >
                   {item.trip}
                 </Link>
@@ -80,8 +80,8 @@ export default function VideoReviewsPage() {
           >
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h3 className="text-[16px] font-bold">{active.traveler}</h3>
-                <p className="text-[13px] text-[#f5b452]">{active.trip}</p>
+                <h3 className="text-[1rem] font-bold">{active.traveler}</h3>
+                <p className="text-[0.8125rem] text-[#f5b452]">{active.trip}</p>
               </div>
               <button type="button" onClick={() => setActive(null)} className="rounded-lg p-1 hover:bg-white/10">
                 <X className="h-5 w-5" />
@@ -99,7 +99,7 @@ export default function VideoReviewsPage() {
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center rounded-xl bg-[#0f2647] p-8 text-center">
                 <Play className="h-10 w-10 text-[#D98216]" />
-                <p className="mt-3 text-[16px] font-bold">{active.traveler}</p>
+                <p className="mt-3 text-[1rem] font-bold">{active.traveler}</p>
                 <a
                   href="https://www.youtube.com/@acethehimalayas"
                   target="_blank"

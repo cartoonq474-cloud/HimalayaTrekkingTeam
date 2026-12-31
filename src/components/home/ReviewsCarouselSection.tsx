@@ -82,7 +82,7 @@ export function ReviewsCarouselSection() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="ace-h2-white">Trusted by travelers worldwide</h2>
-            <p className="mt-2 text-[15.5px] text-white/85">
+            <p className="mt-2 text-[0.9688rem] text-white/85">
               Real reviews from the platforms travelers trust.{" "}
               <Link
                 href="/reviews/"
@@ -127,7 +127,7 @@ export function ReviewsCarouselSection() {
                   setProgress(26);
                   railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                 }}
-                className={`inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full border px-4 text-[13.5px] transition-all ${
+                className={`inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full border px-4 text-[0.8438rem] transition-all ${
                   active ? p.activeClass : p.inactiveClass
                 }`}
               >
@@ -140,7 +140,7 @@ export function ReviewsCarouselSection() {
                     active ? "bg-current opacity-35" : "bg-[#173560]/20"
                   }`}
                 />
-                <span className={`text-[12.5px] ${active ? "opacity-95" : "text-[#4b6584]"}`}>
+                <span className={`text-[0.7813rem] ${active ? "opacity-95" : "text-[#4b6584]"}`}>
                   {p.count}
                 </span>
               </button>
@@ -153,17 +153,17 @@ export function ReviewsCarouselSection() {
           {visibleReviews.map((review, idx) => (
             <article
               key={review.id}
-              className="flex min-h-[246px] w-[352px] shrink-0 snap-start flex-col rounded-[20px] border border-white/25 bg-[#FAF9F6] p-5 text-[#173560] shadow-lg"
+              className="flex min-h-[268px] w-[392px] shrink-0 snap-start flex-col rounded-[20px] border border-white/25 bg-[#FAF9F6] p-5 text-[#173560] shadow-lg"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-bold text-white"
                   style={{ backgroundColor: AVATAR_COLORS[idx % AVATAR_COLORS.length] }}
                 >
                   {review.initials}
                 </span>
                 <div>
-                  <p className="text-[14px] font-bold leading-tight text-[#173560]">
+                  <p className="text-[0.875rem] font-bold leading-tight text-[#173560]">
                     {review.author}
                   </p>
                   <div className={`mt-1 flex items-center gap-0.5 ${activePlatformCfg.starColor}`}>
@@ -174,10 +174,10 @@ export function ReviewsCarouselSection() {
                 </div>
               </div>
 
-              <h3 className="mt-4 text-[16px] font-bold leading-snug text-[#173560]">
+              <h3 className="mt-4 text-[1rem] font-bold leading-snug text-[#173560]">
                 {review.title}
               </h3>
-              <p className="mt-2 line-clamp-4 text-[14px] leading-[1.6] text-[#2c4668]">
+              <p className="mt-2 line-clamp-4 text-[0.875rem] leading-[1.6] text-[#2c4668]">
                 {review.excerpt}
               </p>
             </article>
@@ -186,11 +186,11 @@ export function ReviewsCarouselSection() {
           {/* Final Solid Amber (#D98216) "Read more reviews" Card */}
           <Link
             href="/reviews/"
-            className="flex min-h-[246px] w-[300px] shrink-0 snap-start flex-col justify-between rounded-[20px] bg-[#D98216] p-6 text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#e89226]"
+            className="flex min-h-[268px] w-[336px] shrink-0 snap-start flex-col justify-between rounded-[20px] bg-[#D98216] p-6 text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#e89226]"
           >
             <div>
-              <h3 className="text-[22px] font-bold leading-snug">Read more reviews</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-white/90">
+              <h3 className="text-[1.375rem] font-bold leading-snug">Read more reviews</h3>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-white/90">
                 See what travellers say about Himalaya Trekking Team on Tripadvisor and more.
               </p>
             </div>

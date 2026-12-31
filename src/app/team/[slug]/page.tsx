@@ -45,7 +45,7 @@ export default async function TeamMemberPage({
 
           <div className="mt-4 grid max-w-[920px] grid-cols-1 gap-8 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-8 md:grid-cols-[240px_1fr]">
             <div
-              className="flex aspect-square w-full max-w-[240px] items-center justify-center rounded-2xl text-[54px] font-bold text-white"
+              className="flex aspect-square w-full max-w-[240px] items-center justify-center rounded-2xl text-[3.375rem] font-bold text-white"
               style={{ backgroundColor: member.accentBg }}
             >
               {member.initials}
@@ -53,10 +53,10 @@ export default async function TeamMemberPage({
 
             <div>
               <p className="ace-eyebrow-dark">{member.department}</p>
-              <h1 className="text-[34px] font-bold text-[var(--ink)]">{member.name}</h1>
-              <p className="mt-1 text-[16px] font-semibold text-[#D98216]">{member.role}</p>
-            <p className="mt-2 text-[13.5px] font-medium text-[var(--muted)]">{member.experience}</p>
-            <p className="mt-5 text-[15.5px] leading-[1.75] text-[var(--t2ink)]">{member.bio}</p>
+              <h1 className="text-[2.125rem] font-bold text-[var(--ink)]">{member.name}</h1>
+              <p className="mt-1 text-[1rem] font-semibold text-[#D98216]">{member.role}</p>
+            <p className="mt-2 text-[0.8438rem] font-medium text-[var(--muted)]">{member.experience}</p>
+            <p className="mt-5 text-[0.9688rem] leading-[1.75] text-[var(--t2ink)]">{member.bio}</p>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/contact-us/" className="ace-btn-gold">

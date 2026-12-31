@@ -37,18 +37,18 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         <header className="max-w-[900px] pb-8 pt-2">
           <Link
             href={`/category/${article.categorySlug}/`}
-            className="inline-block rounded-full bg-[#eff6ff] px-3 py-1 text-[12px] font-semibold text-[#1d4ed8]"
+            className="inline-block rounded-full bg-[#eff6ff] px-3 py-1 text-[0.75rem] font-semibold text-[#1d4ed8]"
           >
             {article.categoryName}
           </Link>
-          <h1 className="mt-3 text-[34px] font-bold leading-[1.18] tracking-[-0.02em] text-[var(--ink)] sm:text-[42px] lg:text-[44px] lg:leading-[52px]">
+          <h1 className="mt-3 text-[2.125rem] font-bold leading-[1.18] tracking-[-0.02em] text-[var(--ink)] sm:text-[2.625rem] lg:text-[2.75rem] lg:leading-[3.25rem]">
             {article.title}
           </h1>
-          <p className="mt-4 max-w-[820px] text-[19px] leading-[1.58] text-[var(--t2ink)]">
+          <p className="mt-4 max-w-[820px] text-[1.1875rem] leading-[1.58] text-[var(--t2ink)]">
             {article.excerpt}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--line)] py-3.5 text-[13.5px] text-[var(--muted)]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--line)] py-3.5 text-[0.8438rem] text-[var(--muted)]">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-semibold text-[var(--ink)]">{article.author}</span>
               <span>·</span>
@@ -65,7 +65,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                 href={`https://wa.me/?text=${encodeURIComponent(article.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-[var(--chip)] px-3 py-1 text-[12px] font-semibold text-[var(--ink)] hover:bg-[#D98216] hover:text-white"
+                className="rounded-full bg-[var(--chip)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--ink)] hover:bg-[#D98216] hover:text-white"
               >
                 WhatsApp
               </a>
@@ -73,7 +73,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-[var(--chip)] px-3 py-1 text-[12px] font-semibold text-[var(--ink)] hover:bg-[#D98216] hover:text-white"
+                className="rounded-full bg-[var(--chip)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--ink)] hover:bg-[#D98216] hover:text-white"
               >
                 X
               </a>
@@ -90,13 +90,13 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
           />
         </div>
 
-        {/* 2-Column Editorial Layout (.bs-grid: 240px sticky TOC + 720px prose) */}
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[240px_minmax(0,720px)] lg:gap-16">
-          <aside className="sticky top-8 rounded-2xl border border-[var(--line)] bg-[var(--chip)]/50 p-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
+        {/* 2-Column Editorial Layout (.bs-grid: 270px sticky TOC + 820px prose) */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[270px_minmax(0,820px)] lg:gap-16">
+          <aside className="sticky top-[calc(var(--hdr-offset)+1.25rem)] rounded-2xl border border-[var(--line)] bg-[var(--chip)]/50 p-5 transition-[top] duration-300 ease-in-out">
+            <p className="text-[0.75rem] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
               Table of contents
             </p>
-            <ul className="mt-3 space-y-2.5 text-[13.5px]">
+            <ul className="mt-3 space-y-2.5 text-[0.8438rem]">
               {article.sections.map((sec) => (
                 <li key={sec.id}>
                   <a
@@ -109,17 +109,17 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               ))}
             </ul>
             <div className="mt-6 border-t border-[var(--line)] pt-4">
-              <p className="text-[12.5px] font-bold text-[var(--ink)]">Planning your trek?</p>
-              <Link href="/find-trips/" className="ace-btn-gold mt-2.5 w-full py-2 text-[13px]">
+              <p className="text-[0.7813rem] font-bold text-[var(--ink)]">Planning your trek?</p>
+              <Link href="/find-trips/" className="ace-btn-gold mt-2.5 w-full py-2 text-[0.8125rem]">
                 Find Your Trip
               </Link>
             </div>
           </aside>
 
-          <div className="space-y-10 text-[16.5px] leading-[1.8] text-[var(--t2ink)]">
+          <div className="space-y-10 text-[1.0313rem] leading-[1.8] text-[var(--t2ink)]">
             {article.sections.map((sec) => (
-              <section key={sec.id} id={sec.id} className="scroll-mt-20">
-                <h2 className="text-[26px] font-bold leading-snug tracking-tight text-[var(--ink)]">
+              <section key={sec.id} id={sec.id} className="scroll-mt-28">
+                <h2 className="text-[1.625rem] font-bold leading-snug tracking-tight text-[var(--ink)]">
                   {sec.heading}
                 </h2>
                 <div className="mt-4 space-y-4">
@@ -133,15 +133,15 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             {/* Article FAQs */}
             {article.faqs.length > 0 && (
               <section className="border-t border-[var(--line)] pt-8">
-                <h2 className="text-[24px] font-bold text-[var(--ink)]">Frequently Asked Questions</h2>
+                <h2 className="text-[1.5rem] font-bold text-[var(--ink)]">Frequently Asked Questions</h2>
                 <div className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
                   {article.faqs.map((faq) => (
                     <details key={faq.question} className="group py-4">
-                      <summary className="flex cursor-pointer items-center justify-between gap-4 text-[16px] font-semibold text-[var(--ink)]">
+                      <summary className="flex cursor-pointer items-center justify-between gap-4 text-[1rem] font-semibold text-[var(--ink)]">
                         {faq.question}
                         <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
                       </summary>
-                      <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
+                      <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
                     </details>
                   ))}
                 </div>
@@ -160,11 +160,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                   <img src={assetPath(rel.image)} alt={rel.title} className="ace-card-img h-full w-full object-cover" />
                 </div>
                 <div className="p-4">
-                  <span className="text-[11.5px] font-semibold text-[#0260a5]">{rel.categoryName}</span>
-                  <h3 className="mt-1.5 text-[16px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
+                  <span className="text-[0.7188rem] font-semibold text-[#0260a5]">{rel.categoryName}</span>
+                  <h3 className="mt-1.5 text-[1rem] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
                     {rel.title}
                   </h3>
-                  <p className="mt-2 text-[12px] text-[#4b6584]">
+                  <p className="mt-2 text-[0.75rem] text-[#4b6584]">
                     {rel.date} · {rel.readTime}
                   </p>
                 </div>

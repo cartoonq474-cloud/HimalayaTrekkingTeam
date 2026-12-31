@@ -58,10 +58,10 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
         {/* Split Header */}
         <div className="flex flex-col justify-between gap-6 pb-6 pt-1 lg:flex-row lg:items-end">
           <div className="max-w-[600px]">
-            <h1 className="text-[36px] font-bold leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[44px]">
+            <h1 className="text-[2.25rem] font-bold leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-[2.75rem]">
               {activeCategory ? activeCategory.name : "Blog from the Himalayas"}
             </h1>
-            <p className="mt-2 text-[16px] text-[var(--muted)]">
+            <p className="mt-2 text-[1rem] text-[var(--muted)]">
               {activeCategory
                 ? activeCategory.description
                 : "Trek guides, seasons, safety and stories from our guides and travelers in Nepal, Bhutan and Tibet."}
@@ -75,7 +75,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles, e.g. EBC in April"
-              className="h-12 w-full rounded-full border border-[var(--line)] bg-white pl-11 pr-4 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[#0d0d0d] focus:outline-none"
+              className="h-12 w-full rounded-full border border-[var(--line)] bg-white pl-11 pr-4 text-[0.875rem] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[#0d0d0d] focus:outline-none"
             />
           </div>
         </div>
@@ -97,7 +97,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
           >
             <Link
               href="/blog/"
-              className={`shrink-0 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors ${
+              className={`shrink-0 rounded-full px-4 py-2 text-[0.8438rem] font-semibold transition-colors ${
                 !initialCategorySlug
                   ? "bg-[#173560] text-white"
                   : "border border-[var(--line)] bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--chip-h)]"
@@ -111,7 +111,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                 <Link
                   key={cat.slug}
                   href={`/category/${cat.slug}/`}
-                  className={`shrink-0 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors ${
+                  className={`shrink-0 rounded-full px-4 py-2 text-[0.8438rem] font-semibold transition-colors ${
                     active
                       ? "bg-[#173560] text-white"
                       : "border border-[var(--line)] bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--chip-h)]"
@@ -144,16 +144,16 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <span className="mt-4 inline-block rounded-full bg-[#eff6ff] px-3 py-1 text-[12px] font-semibold text-[#1d4ed8]">
+              <span className="mt-4 inline-block rounded-full bg-[#eff6ff] px-3 py-1 text-[0.75rem] font-semibold text-[#1d4ed8]">
                 {featured.categoryName}
               </span>
-              <h2 className="mt-2.5 text-[26px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--link)]">
+              <h2 className="mt-2.5 text-[1.625rem] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--link)]">
                 {featured.title}
               </h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">
+              <p className="mt-2 text-[0.9063rem] leading-relaxed text-[var(--muted)]">
                 {featured.excerpt}
               </p>
-              <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-[var(--muted)]">
+              <p className="mt-2.5 flex items-center gap-1.5 text-[0.7813rem] text-[var(--muted)]">
                 {featured.date} · <Clock className="h-3.5 w-3.5" /> {featured.readTime}
               </p>
             </Link>
@@ -173,13 +173,13 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                     />
                   </div>
                   <div>
-                    <span className="inline-block rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#1d4ed8]">
+                    <span className="inline-block rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-[0.7188rem] font-semibold text-[#1d4ed8]">
                       {post.categoryName}
                     </span>
-                    <h3 className="mt-2 text-[16px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--link)]">
+                    <h3 className="mt-2 text-[1rem] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--link)]">
                       {post.title}
                     </h3>
-                    <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--muted)]">
+                    <p className="mt-1.5 flex items-center gap-1.5 text-[0.75rem] text-[var(--muted)]">
                       {post.date} · <Clock className="h-3.5 w-3.5" /> {post.readTime}
                     </p>
                   </div>
@@ -209,17 +209,17 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="inline-block rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0260a5]">
+                      <span className="inline-block rounded-full border border-[#dedad6] bg-white px-2.5 py-0.5 text-[0.7188rem] font-semibold text-[#0260a5]">
                         {post.categoryName}
                       </span>
-                      <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
+                      <h3 className="mt-2.5 text-[1.0625rem] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5]">
                         {post.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#4b6584]">
+                      <p className="mt-2 line-clamp-2 text-[0.8438rem] leading-relaxed text-[#4b6584]">
                         {post.excerpt}
                       </p>
                     </div>
-                    <p className="mt-4 flex items-center gap-1.5 text-[12px] text-[#4b6584]">
+                    <p className="mt-4 flex items-center gap-1.5 text-[0.75rem] text-[#4b6584]">
                       {post.date} · <Clock className="h-3.5 w-3.5" /> {post.readTime}
                     </p>
                   </div>
@@ -241,7 +241,7 @@ export function BlogListClient({ initialCategorySlug }: { initialCategorySlug?: 
           </section>
         ) : (
           <div className="rounded-2xl border border-[var(--line)] bg-[var(--chip)]/50 p-10 text-center">
-            <p className="text-[16px] font-bold">No articles found in this view.</p>
+            <p className="text-[1rem] font-bold">No articles found in this view.</p>
             <Link href="/blog/" className="ace-btn-gold mt-4">
               Browse all blog articles
             </Link>

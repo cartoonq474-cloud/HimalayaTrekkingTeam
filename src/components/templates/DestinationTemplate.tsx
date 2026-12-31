@@ -36,17 +36,17 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
         {/* Split Editorial Hero (.ds-hero) */}
         <section className="grid grid-cols-1 items-center gap-8 pb-12 pt-2 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div>
-            <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[42px] lg:text-[44px]">
+            <h1 className="text-[2.125rem] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[2.625rem] lg:text-[2.75rem]">
               {destination.title}
             </h1>
-            <p className="mt-4 text-[18px] leading-[1.55] text-[var(--t2ink)]">
+            <p className="mt-4 text-[1.125rem] leading-[1.55] text-[var(--t2ink)]">
               {destination.lead}
             </p>
-            <p className="mt-4 text-[15px] leading-[1.7] text-[var(--muted)]">
+            <p className="mt-4 text-[0.9375rem] leading-[1.7] text-[var(--muted)]">
               {destination.introShort}
             </p>
             {introOpen && (
-              <div className="mt-3 space-y-3 text-[15px] leading-[1.7] text-[var(--muted)]">
+              <div className="mt-3 space-y-3 text-[0.9375rem] leading-[1.7] text-[var(--muted)]">
                 {destination.introExtended.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -55,7 +55,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
             <button
               type="button"
               onClick={() => setIntroOpen((v) => !v)}
-              className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--link)] hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-[0.875rem] font-semibold text-[var(--link)] hover:underline"
             >
               {introOpen ? "Show less" : "Read more"}
               <ChevronDown className={`h-4 w-4 transition-transform ${introOpen ? "rotate-180" : ""}`} />
@@ -76,13 +76,13 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
           <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <h2 className="ace-h2-sm">Featured {destination.name} tours and travel packages</h2>
-              <p className="mt-1 text-[15px] text-[var(--muted)]">
+              <p className="mt-1 text-[0.9375rem] text-[var(--muted)]">
                 Our most popular ways to see {destination.name}.
               </p>
             </div>
             <Link
               href={`/find-trips/?destination=${destination.slug}`}
-              className="inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--link)] hover:underline"
+              className="inline-flex items-center gap-1 text-[0.875rem] font-semibold text-[var(--link)] hover:underline"
             >
               Filter all {destination.name} trips <ArrowRight className="h-4 w-4" />
             </Link>
@@ -103,11 +103,11 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
               <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
                   <h2 className="ace-h2-sm">{act.title}</h2>
-                  <p className="mt-1 max-w-[680px] text-[14.5px] text-[var(--muted)]">{act.lead}</p>
+                  <p className="mt-1 max-w-[680px] text-[0.9063rem] text-[var(--muted)]">{act.lead}</p>
                 </div>
                 <Link
                   href={`/${act.slug}/`}
-                  className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-[var(--link)] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 text-[0.875rem] font-semibold text-[var(--link)] hover:underline"
                 >
                   View all {act.tripCount} {act.tripCount === 1 ? "trip" : "trips"}
                   <ArrowRight className="h-4 w-4" />
@@ -126,7 +126,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
         <section id="ds-reviews" className="border-t border-[var(--line)] py-12">
           <div className="mb-6 flex items-end justify-between gap-4">
             <h2 className="ace-h2-sm">{destination.name} tour reviews</h2>
-            <Link href="/reviews/" className="text-[14px] font-semibold text-[var(--link)] hover:underline">
+            <Link href="/reviews/" className="text-[0.875rem] font-semibold text-[var(--link)] hover:underline">
               Read all our reviews →
             </Link>
           </div>
@@ -135,12 +135,12 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
               <article key={review.id} className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--chip)] text-[12px] font-bold">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--chip)] text-[0.75rem] font-bold">
                       {review.initials}
                     </span>
                     <div>
-                      <p className="text-[14px] font-bold">{review.author}</p>
-                      <p className="text-[12px] text-[var(--muted)]">{review.date}</p>
+                      <p className="text-[0.875rem] font-bold">{review.author}</p>
+                      <p className="text-[0.75rem] text-[var(--muted)]">{review.date}</p>
                     </div>
                   </div>
                   <PlatformMark platform={review.platform} className="h-5 w-5" />
@@ -150,8 +150,8 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <h3 className="mt-2 text-[15px] font-bold">{review.title}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--t2ink)]">{review.excerpt}</p>
+                <h3 className="mt-2 text-[0.9375rem] font-bold">{review.title}</h3>
+                <p className="mt-1.5 text-[0.8438rem] leading-relaxed text-[var(--t2ink)]">{review.excerpt}</p>
               </article>
             ))}
           </div>
@@ -164,11 +164,11 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
             <div className="mt-6 max-w-[880px] divide-y divide-[var(--line)] border-y border-[var(--line)]">
               {destination.travelGuide.map((ch) => (
                 <details key={ch.title} className="group py-4">
-                  <summary className="flex cursor-pointer items-center justify-between text-[16.5px] font-semibold text-[var(--ink)]">
+                  <summary className="flex cursor-pointer items-center justify-between text-[1.0313rem] font-semibold text-[var(--ink)]">
                     {ch.title}
                     <ChevronDown className="h-4 w-4 text-[var(--muted)] transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--t2ink)]">{ch.content}</p>
+                  <p className="mt-2.5 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">{ch.content}</p>
                 </details>
               ))}
             </div>
@@ -182,11 +182,11 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
             <div className="mt-6 max-w-[880px] divide-y divide-[var(--line)] border-y border-[var(--line)]">
               {destination.faqs.map((faq) => (
                 <details key={faq.question} className="group py-4">
-                  <summary className="flex cursor-pointer items-center justify-between text-[16.5px] font-semibold text-[var(--ink)]">
+                  <summary className="flex cursor-pointer items-center justify-between text-[1.0313rem] font-semibold text-[var(--ink)]">
                     {faq.question}
                     <ChevronDown className="h-4 w-4 text-[var(--muted)] transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
+                  <p className="mt-2.5 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -197,7 +197,7 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
         <section className="border-t border-[var(--line)] pt-12">
           <div className="mb-6 flex items-end justify-between">
             <h2 className="ace-h2-sm">{destination.name} travel blogs</h2>
-            <Link href="/blog/" className="text-[14px] font-semibold text-[var(--link)] hover:underline">
+            <Link href="/blog/" className="text-[0.875rem] font-semibold text-[var(--link)] hover:underline">
               View all blogs →
             </Link>
           </div>
@@ -209,10 +209,10 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
               <img src={assetPath(blogFeatured.image)} alt={blogFeatured.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               <div className="relative z-10 text-white">
-                <span className="inline-block rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-[#1d4ed8]">
+                <span className="inline-block rounded-full bg-white px-3 py-1 text-[0.7188rem] font-semibold text-[#1d4ed8]">
                   {blogFeatured.categoryName}
                 </span>
-                <h3 className="mt-3 text-[22px] font-bold leading-snug">{blogFeatured.title}</h3>
+                <h3 className="mt-3 text-[1.375rem] font-bold leading-snug">{blogFeatured.title}</h3>
               </div>
             </Link>
             <div className="space-y-4">
@@ -224,8 +224,8 @@ export function DestinationTemplate({ destination }: { destination: DestinationP
                 >
                   <img src={assetPath(post.image)} alt={post.title} className="aspect-[3/2] w-full rounded-xl object-cover" />
                   <div>
-                    <span className="text-[11px] font-semibold text-[#1d4ed8]">{post.categoryName}</span>
-                    <h3 className="mt-1 text-[14.5px] font-semibold leading-snug text-[var(--ink)]">{post.title}</h3>
+                    <span className="text-[0.6875rem] font-semibold text-[#1d4ed8]">{post.categoryName}</span>
+                    <h3 className="mt-1 text-[0.9063rem] font-semibold leading-snug text-[var(--ink)]">{post.title}</h3>
                   </div>
                 </Link>
               ))}

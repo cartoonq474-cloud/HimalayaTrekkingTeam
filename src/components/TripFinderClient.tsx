@@ -129,7 +129,7 @@ export function TripFinderClient() {
     <div className="divide-y divide-[var(--line)]">
       {/* 1. Destination */}
       <details open className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Destination
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
@@ -140,7 +140,7 @@ export function TripFinderClient() {
             { slug: "tibet", label: "Tibet", count: ALL_TRIPS.filter((t) => t.destinationSlug === "tibet").length },
             { slug: "multi-country", label: "Multi Country", count: ALL_TRIPS.filter((t) => t.destinationSlug === "multi-country").length },
           ].map((d) => (
-            <label key={d.slug} className="flex cursor-pointer items-center justify-between text-[13.5px]">
+            <label key={d.slug} className="flex cursor-pointer items-center justify-between text-[0.8438rem]">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
@@ -150,7 +150,7 @@ export function TripFinderClient() {
                 />
                 {d.label}
               </span>
-              <span className="text-[12px] text-[var(--muted)]">{d.count}</span>
+              <span className="text-[0.75rem] text-[var(--muted)]">{d.count}</span>
             </label>
           ))}
         </div>
@@ -158,13 +158,13 @@ export function TripFinderClient() {
 
       {/* 2. Activity */}
       <details open className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Activity
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
         <div className="mt-3 max-h-[210px] space-y-2 overflow-y-auto pr-1">
           {ACTIVITIES.slice(0, 14).map((act) => (
-            <label key={act.slug} className="flex cursor-pointer items-center justify-between gap-2 text-[13px]">
+            <label key={act.slug} className="flex cursor-pointer items-center justify-between gap-2 text-[0.8125rem]">
               <span className="flex items-start gap-2.5">
                 <input
                   type="checkbox"
@@ -174,7 +174,7 @@ export function TripFinderClient() {
                 />
                 <span>{act.title}</span>
               </span>
-              <span className="shrink-0 text-[12px] text-[var(--muted)]">{act.tripCount}</span>
+              <span className="shrink-0 text-[0.75rem] text-[var(--muted)]">{act.tripCount}</span>
             </label>
           ))}
         </div>
@@ -182,13 +182,13 @@ export function TripFinderClient() {
 
       {/* 3. Region */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Region
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
         <div className="mt-3 space-y-2">
           {REGIONS.map((reg) => (
-            <label key={reg.slug} className="flex cursor-pointer items-center justify-between text-[13px]">
+            <label key={reg.slug} className="flex cursor-pointer items-center justify-between text-[0.8125rem]">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
@@ -198,7 +198,7 @@ export function TripFinderClient() {
                 />
                 {reg.name}
               </span>
-              <span className="text-[12px] text-[var(--muted)]">{reg.tripCount}</span>
+              <span className="text-[0.75rem] text-[var(--muted)]">{reg.tripCount}</span>
             </label>
           ))}
         </div>
@@ -206,11 +206,11 @@ export function TripFinderClient() {
 
       {/* 4. Trip type */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Trip type
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
-        <div className="mt-3 space-y-2 text-[13.5px]">
+        <div className="mt-3 space-y-2 text-[0.8438rem]">
           <label className="flex cursor-pointer items-center gap-2.5">
             <input
               type="checkbox"
@@ -234,11 +234,11 @@ export function TripFinderClient() {
 
       {/* 5. Trip length */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Trip length
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
-        <div className="mt-3 space-y-2 text-[13.5px]">
+        <div className="mt-3 space-y-2 text-[0.8438rem]">
           {LENGTH_BUCKETS.map((b) => (
             <label key={b.id} className="flex cursor-pointer items-center gap-2.5">
               <input
@@ -255,12 +255,12 @@ export function TripFinderClient() {
 
       {/* 6. Price per person */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Price per person
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
         <div className="mt-3">
-          <div className="flex items-center justify-between text-[12.5px] font-semibold">
+          <div className="flex items-center justify-between text-[0.7813rem] font-semibold">
             <span>$100</span>
             <span>Up to ${maxPrice.toLocaleString()}</span>
           </div>
@@ -278,11 +278,11 @@ export function TripFinderClient() {
 
       {/* 7. Difficulty */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Difficulty
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
-        <div className="mt-3 space-y-2 text-[13.5px]">
+        <div className="mt-3 space-y-2 text-[0.8438rem]">
           {[
             { lvl: 1, label: "Level 1 · Easy" },
             { lvl: 2, label: "Level 2 · Moderate" },
@@ -305,7 +305,7 @@ export function TripFinderClient() {
 
       {/* 8. Travel month */}
       <details className="group py-3.5">
-        <summary className="flex cursor-pointer items-center justify-between text-[14px] font-bold text-[var(--ink)]">
+        <summary className="flex cursor-pointer items-center justify-between text-[0.875rem] font-bold text-[var(--ink)]">
           Travel month
           <ChevronDown className="h-4 w-4 text-[var(--muted)] group-open:rotate-180" />
         </summary>
@@ -317,7 +317,7 @@ export function TripFinderClient() {
                 key={m}
                 type="button"
                 onClick={() => toggleItem(selectedMonths, m, setSelectedMonths)}
-                className={`rounded-lg border py-1.5 text-[12px] font-semibold transition-colors ${
+                className={`rounded-lg border py-1.5 text-[0.75rem] font-semibold transition-colors ${
                   active
                     ? "border-[#173560] bg-[#173560] text-white"
                     : "border-[var(--line)] bg-[var(--chip)] text-[var(--ink)]"
@@ -340,16 +340,16 @@ export function TripFinderClient() {
 
         {/* Finder Header */}
         <header className="pb-6 pt-1">
-          <h1 className="text-[36px] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[44px]">
+          <h1 className="text-[2.25rem] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[2.75rem]">
             Find your trip
           </h1>
-          <p className="mt-2 max-w-[660px] text-[15.5px] text-[var(--muted)]">
+          <p className="mt-2 max-w-[660px] text-[0.9688rem] text-[var(--muted)]">
             Treks, tours and climbs in Nepal, Bhutan and Tibet. Narrow the list by where, how long,
             how hard and when.
           </p>
 
           {/* Popular Quick Filter Chips */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px]">
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-[0.8125rem]">
             <span className="font-semibold text-[var(--muted)]">Popular:</span>
             <button
               type="button"
@@ -395,7 +395,7 @@ export function TripFinderClient() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="ml-1 text-[13px] font-semibold text-[var(--link)] hover:underline"
+                className="ml-1 text-[0.8125rem] font-semibold text-[var(--link)] hover:underline"
               >
                 Clear all ({activeFilterCount})
               </button>
@@ -403,10 +403,10 @@ export function TripFinderClient() {
           </div>
         </header>
 
-        {/* 2-Column Finder Layout (288px sidebar + 1fr results) */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[288px_1fr]">
+        {/* 2-Column Finder Layout (316px sidebar + 1fr results) */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[316px_1fr]">
           {/* Desktop Sticky Filter Sidebar */}
-          <aside className="sticky top-6 hidden rounded-2xl border border-[var(--line)] bg-[var(--card)] px-5 py-2 lg:block">
+          <aside className="sticky top-[calc(var(--hdr-offset)+1.25rem)] hidden rounded-2xl border border-[var(--line)] bg-[var(--card)] px-5 py-2 transition-[top] duration-300 ease-in-out lg:block">
             {filterSidebarContent}
           </aside>
 
@@ -424,7 +424,7 @@ export function TripFinderClient() {
                     setVisibleCount(12);
                   }}
                   placeholder="Search by trip name, e.g. Everest"
-                  className="h-12 w-full rounded-full border border-[var(--line)] bg-white pl-11 pr-4 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[#0d0d0d] focus:outline-none"
+                  className="h-12 w-full rounded-full border border-[var(--line)] bg-white pl-11 pr-4 text-[0.875rem] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[#0d0d0d] focus:outline-none"
                 />
               </div>
 
@@ -432,13 +432,13 @@ export function TripFinderClient() {
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 text-[13.5px] font-semibold lg:hidden"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 text-[0.8438rem] font-semibold lg:hidden"
                 >
                   <Filter className="h-4 w-4" />
                   Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}
                 </button>
 
-                <label className="flex h-12 items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 text-[13.5px]">
+                <label className="flex h-12 items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 text-[0.8438rem]">
                   <span className="text-[var(--muted)]">Sort by</span>
                   <select
                     value={sortBy}
@@ -456,7 +456,7 @@ export function TripFinderClient() {
               </div>
             </div>
 
-            <p className="mt-5 text-[14px] font-semibold text-[var(--ink)]">
+            <p className="mt-5 text-[0.875rem] font-semibold text-[var(--ink)]">
               {filteredTrips.length} {filteredTrips.length === 1 ? "trip" : "trips"} found
             </p>
 
@@ -483,8 +483,8 @@ export function TripFinderClient() {
               </>
             ) : (
               <div className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--chip)]/50 p-10 text-center">
-                <p className="text-[16px] font-bold">No trips match your current filters.</p>
-                <p className="mt-1 text-[14px] text-[var(--muted)]">
+                <p className="text-[1rem] font-bold">No trips match your current filters.</p>
+                <p className="mt-1 text-[0.875rem] text-[var(--muted)]">
                   Try widening your duration, difficulty, or destination selection.
                 </p>
                 <button type="button" onClick={clearAll} className="ace-btn-gold mt-5">
@@ -505,7 +505,7 @@ export function TripFinderClient() {
           className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
-            <h2 className="text-[17px] font-bold">Filter trips</h2>
+            <h2 className="text-[1.0625rem] font-bold">Filter trips</h2>
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}

@@ -30,10 +30,10 @@ export default function AboutUsPage() {
           <section className="grid grid-cols-1 items-center gap-10 pb-14 pt-2 lg:grid-cols-2">
             <div>
               <p className="ace-eyebrow-dark">ABOUT HIMALAYA TREKKING TEAM</p>
-            <h1 className="text-[36px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[44px]">
+            <h1 className="text-[2.25rem] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)] sm:text-[2.75rem]">
               Local Himalayan Experts Since 2006
             </h1>
-            <p className="mt-4 text-[17px] leading-[1.65] text-[var(--t2ink)]">
+            <p className="mt-4 text-[1.0625rem] leading-[1.65] text-[var(--t2ink)]">
               Founded in Kathmandu by former mountain guide Prem K. Khatry, Himalaya Trekking Team brings
               together over 20 years of company leadership and 30 years of on-ground Himalayan
               guiding expertise across Nepal, Bhutan, and Tibet.
@@ -56,7 +56,7 @@ export default function AboutUsPage() {
         <section className="grid grid-cols-1 gap-8 border-t border-[var(--line)] py-14 lg:grid-cols-2">
           <div>
             <h2 className="ace-h2-sm">Our Story</h2>
-            <p className="mt-3 text-[15.5px] leading-[1.75] text-[var(--t2ink)]">
+            <p className="mt-3 text-[0.9688rem] leading-[1.75] text-[var(--t2ink)]">
               Before establishing Himalaya Trekking Team in 2006, Prem K. Khatry spent ten years guiding
               international trekkers across Everest, Annapurna, Langtang, and Manaslu. Seeing how
               ethical porter welfare, conservative acclimatization, and genuine local care transform
@@ -66,15 +66,15 @@ export default function AboutUsPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--chip)]/60 p-6">
-              <h3 className="text-[18px] font-bold text-[var(--ink)]">Our Vision</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--t2ink)]">
+              <h3 className="text-[1.125rem] font-bold text-[var(--ink)]">Our Vision</h3>
+              <p className="mt-2 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">
                 To set the global benchmark for safe, sustainable, locally led Himalayan adventure
                 travel.
               </p>
             </div>
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--chip)]/60 p-6">
-              <h3 className="text-[18px] font-bold text-[var(--ink)]">Our Mission</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--t2ink)]">
+              <h3 className="text-[1.125rem] font-bold text-[var(--ink)]">Our Mission</h3>
+              <p className="mt-2 text-[0.9063rem] leading-relaxed text-[var(--t2ink)]">
                 To deliver authentic journeys across Nepal, Bhutan, and Tibet while protecting
                 fragile mountain ecosystems and uplifting rural Nepali communities.
               </p>
@@ -89,8 +89,8 @@ export default function AboutUsPage() {
             {CORE_VALUES.map((v) => (
               <div key={v.title} className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5">
                 <CheckCircle2 className="h-5 w-5 text-[#D98216]" />
-                <h3 className="mt-3 text-[16px] font-bold">{v.title}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--muted)]">{v.desc}</p>
+                <h3 className="mt-3 text-[1rem] font-bold">{v.title}</h3>
+                <p className="mt-1.5 text-[0.8438rem] leading-relaxed text-[var(--muted)]">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -102,8 +102,8 @@ export default function AboutUsPage() {
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_ACE_PILLARS.map((p) => (
               <div key={p.title} className="rounded-2xl border border-[var(--line)] bg-[var(--chip)]/50 p-6">
-                <h3 className="text-[16.5px] font-bold text-[var(--ink)]">{p.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[var(--t2ink)]">{p.description}</p>
+                <h3 className="text-[1.0313rem] font-bold text-[var(--ink)]">{p.title}</h3>
+                <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--t2ink)]">{p.description}</p>
               </div>
             ))}
           </div>
@@ -113,36 +113,36 @@ export default function AboutUsPage() {
         <section className="grid grid-cols-1 gap-6 border-t border-[var(--line)] py-14 md:grid-cols-3">
           <div className="rounded-2xl border border-[var(--line)] p-6">
             <Leaf className="h-7 w-7 text-[#0a7253]" />
-            <h3 className="mt-3 text-[18px] font-bold">Travelife &amp; Sambhav Nepal</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-[var(--t2ink)]">
+            <h3 className="mt-3 text-[1.125rem] font-bold">Travelife &amp; Sambhav Nepal</h3>
+            <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--t2ink)]">
               Independently Travelife Certified and partnering with Sambhav Nepal since 2007 to
               support 25,000+ students and 200,000+ rural health beneficiaries.
             </p>
-            <Link href="/responsible-travel/" className="mt-3 inline-block text-[13.5px] font-semibold text-[var(--link)] hover:underline">
+            <Link href="/responsible-travel/" className="mt-3 inline-block text-[0.8438rem] font-semibold text-[var(--link)] hover:underline">
               Explore responsible travel →
             </Link>
           </div>
 
           <div className="rounded-2xl border border-[var(--line)] p-6">
             <Award className="h-7 w-7 text-[#d97706]" />
-            <h3 className="mt-3 text-[18px] font-bold">Tripadvisor Best of the Best</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-[var(--t2ink)]">
+            <h3 className="mt-3 text-[1.125rem] font-bold">Tripadvisor Best of the Best</h3>
+            <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--t2ink)]">
               Honored in 2022, 2024, 2025, and 2026 — awarded to fewer than 1% of experiences
               worldwide across 4,800+ independent reviews.
             </p>
-            <Link href="/awards/" className="mt-3 inline-block text-[13.5px] font-semibold text-[var(--link)] hover:underline">
+            <Link href="/awards/" className="mt-3 inline-block text-[0.8438rem] font-semibold text-[var(--link)] hover:underline">
               View awards &amp; reviews →
             </Link>
           </div>
 
           <div className="rounded-2xl border border-[var(--line)] p-6">
             <Users className="h-7 w-7 text-[#1d4ed8]" />
-            <h3 className="mt-3 text-[18px] font-bold">Meet Our Local Team</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-[var(--t2ink)]">
+            <h3 className="mt-3 text-[1.125rem] font-bold">Meet Our Local Team</h3>
+            <p className="mt-2 text-[0.875rem] leading-relaxed text-[var(--t2ink)]">
               Licensed Nepali mountain guides, climbing leaders, Kathmandu operations staff, and
               worldwide representatives dedicated to your journey.
             </p>
-            <Link href="/team/" className="mt-3 inline-block text-[13.5px] font-semibold text-[var(--link)] hover:underline">
+            <Link href="/team/" className="mt-3 inline-block text-[0.8438rem] font-semibold text-[var(--link)] hover:underline">
               Meet the team →
             </Link>
           </div>
@@ -155,10 +155,10 @@ export default function AboutUsPage() {
               <ShieldCheck className="h-5 w-5" />
               <Heart className="h-5 w-5" />
             </div>
-            <h2 className="mt-3 text-[28px] font-bold text-[var(--ink)]">
+            <h2 className="mt-3 text-[1.75rem] font-bold text-[var(--ink)]">
               Plan your trip with a local expert
             </h2>
-            <p className="mt-2 text-[15px] text-[var(--t2ink)]">
+            <p className="mt-2 text-[0.9375rem] text-[var(--t2ink)]">
               Whether you&apos;re choosing your first Himalayan trek or customizing a multi-country
               expedition, our Kathmandu team is ready to help.
             </p>

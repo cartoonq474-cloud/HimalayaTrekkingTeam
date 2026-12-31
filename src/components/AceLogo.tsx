@@ -2,19 +2,17 @@ import React from "react";
 import { assetPath } from "@/lib/assets";
 
 export function AceLogo({
-  className = "h-[52px] w-auto",
+  className = "h-[56px] w-auto",
 }: {
   className?: string;
   color?: string;
 }) {
   return (
-    <span className="inline-flex items-center rounded-xl bg-white px-2.5 py-1 shadow-xs">
-      <img
-        src={assetPath("/images/himalaya-trekking-team-logo.png")}
-        alt="Himalaya Trekking Team"
-        className={`${className} object-contain`}
-      />
-    </span>
+    <img
+      src={assetPath("/images/himalaya-trekking-team-logo.png")}
+      alt="Himalaya Trekking Team"
+      className={`${className} object-contain`}
+    />
   );
 }
 
@@ -79,7 +77,7 @@ export function FlagIcon({ code, className = "w-5 h-3.5" }: { code: string; clas
       </svg>
     );
   }
-  return <span className="text-[11px] font-bold">{code}</span>;
+  return <span className="text-[0.6875rem] font-bold">{code}</span>;
 }
 
 export function PlatformMark({

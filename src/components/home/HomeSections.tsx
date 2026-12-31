@@ -35,7 +35,7 @@ export function WhyAceSection() {
         <div>
           <p className="ace-eyebrow">WHY CHOOSE US?</p>
           <h2 className="ace-h2-white">Why choose Himalaya Trekking Team</h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-white/82">
+          <p className="mt-4 text-[0.9375rem] leading-[1.7] text-white/82">
             With more than 20 years of organizing Himalayan adventures at Himalaya Trekking Team and our
             founder Prem K. Khatry&apos;s 10 years of guiding experience before establishing the
             company, we bring together 30 years of on-ground Himalayan expertise. Through authentic
@@ -45,7 +45,7 @@ export function WhyAceSection() {
           </p>
           <Link
             href="/why-ace/"
-            className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-bold text-white transition-opacity hover:opacity-85"
+            className="mt-6 inline-flex items-center gap-1.5 text-[0.9063rem] font-bold text-white transition-opacity hover:opacity-85"
           >
             <span className="border-b-2 border-[#D98216] pb-0.5">Find out more</span>
             <ExactArrowRightIcon className="h-4 w-4 text-[#f5b452]" />
@@ -65,8 +65,8 @@ export function WhyAceSection() {
                 <ExactWhyIcon type={pillar.icon} className="h-11 w-11" />
               </span>
               <div>
-                <h3 className="text-[16px] font-bold text-white">{pillar.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-[1.6] text-white/75">
+                <h3 className="text-[1rem] font-bold text-white">{pillar.title}</h3>
+                <p className="mt-1.5 text-[0.875rem] leading-[1.6] text-white/75">
                   {pillar.description}
                 </p>
               </div>
@@ -98,7 +98,7 @@ export function VideoReviewsSection() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="ace-h2-white">Traveler Stories</h2>
-            <p className="mt-2 text-[15.5px] text-white/85">
+            <p className="mt-2 text-[0.9688rem] text-white/85">
               Hear what our travelers have to say about their experience with Himalaya Trekking Team.
             </p>
           </div>
@@ -124,7 +124,7 @@ export function VideoReviewsSection() {
 
         <div ref={railRef} onScroll={handleScroll} className="ace-rail mt-7">
           {VIDEO_REVIEWS.map((item) => (
-            <div key={item.id} className="w-[296px] shrink-0 snap-start">
+            <div key={item.id} className="w-[332px] shrink-0 snap-start">
               <button
                 type="button"
                 onClick={() => setActiveVideo(item)}
@@ -142,10 +142,10 @@ export function VideoReviewsSection() {
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
               </button>
-              <p className="mt-3 line-clamp-1 text-[15px] font-bold text-white">{item.traveler}</p>
+              <p className="mt-3 line-clamp-1 text-[0.9375rem] font-bold text-white">{item.traveler}</p>
               <Link
                 href={`/trip/${item.tripSlug}/`}
-                className="mt-0.5 block text-[13.5px] font-semibold text-[#f5b452] hover:underline"
+                className="mt-0.5 block text-[0.8438rem] font-semibold text-[#f5b452] hover:underline"
               >
                 {item.trip}
               </Link>
@@ -154,15 +154,15 @@ export function VideoReviewsSection() {
 
           <Link
             href="/video-reviews/"
-            className="flex aspect-[16/9] w-[296px] shrink-0 snap-start flex-col justify-between rounded-[14px] border border-white/25 bg-[#173560]/80 p-5 transition-colors hover:border-[#D98216]"
+            className="flex aspect-[16/9] w-[332px] shrink-0 snap-start flex-col justify-between rounded-[14px] border border-white/25 bg-[#173560]/80 p-5 transition-colors hover:border-[#D98216]"
           >
             <div>
-              <h3 className="text-[18px] font-bold text-white">View all video reviews</h3>
-              <p className="mt-1.5 text-[13.5px] text-white/80">
+              <h3 className="text-[1.125rem] font-bold text-white">View all video reviews</h3>
+              <p className="mt-1.5 text-[0.8438rem] text-white/80">
                 Watch more travellers tell their story in their own words.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#f5b452]">
+            <span className="inline-flex items-center gap-1.5 text-[0.8438rem] font-semibold text-[#f5b452]">
               Watch all stories <ExactArrowRightIcon className="h-4 w-4" />
             </span>
           </Link>
@@ -190,8 +190,8 @@ export function VideoReviewsSection() {
           >
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h3 className="text-[16px] font-bold">{activeVideo.traveler}</h3>
-                <p className="text-[13px] text-[#f5b452]">{activeVideo.trip}</p>
+                <h3 className="text-[1rem] font-bold">{activeVideo.traveler}</h3>
+                <p className="text-[0.8125rem] text-[#f5b452]">{activeVideo.trip}</p>
               </div>
               <button
                 type="button"
@@ -215,7 +215,7 @@ export function VideoReviewsSection() {
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center rounded-xl border border-white/15 bg-[#0f2647] p-8 text-center">
                 <Play className="h-12 w-12 text-[#D98216]" />
-                <p className="mt-3 text-[16px] font-semibold">
+                <p className="mt-3 text-[1rem] font-semibold">
                   {activeVideo.traveler} — {activeVideo.trip}
                 </p>
                 <a
@@ -243,7 +243,7 @@ export function DestinationsSection() {
     <section className="w-full bg-[#173560] py-16 text-white lg:py-22">
       <div className="ace-wrap">
         <h2 className="ace-h2-white">Journey to the Himalayan Lands</h2>
-        <p className="mt-2 text-[15.5px] text-white/80">
+        <p className="mt-2 text-[0.9688rem] text-white/80">
           Explore treks, tours, and adventures across Nepal, Bhutan, and Tibet.
         </p>
 
@@ -269,17 +269,17 @@ export function DestinationsSection() {
               />
 
               {/* Top-Left Amber Count Pill */}
-              <span className="absolute left-5 top-5 inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[12px] font-bold text-white shadow-sm">
+              <span className="absolute left-5 top-5 inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[0.75rem] font-bold text-white shadow-sm">
                 {dest.tripCountLabel}
               </span>
 
               {/* Bottom Info + Right 48px White Circular Arrow Button */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
                 <div className="min-w-0">
-                  <h3 className="text-[34px] font-bold leading-none tracking-tight text-white lg:text-[36px]">
+                  <h3 className="text-[2.125rem] font-bold leading-none tracking-tight text-white lg:text-[2.25rem]">
                     {dest.name}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-snug text-white/85">
+                  <p className="mt-2 text-[0.8125rem] leading-snug text-white/85">
                     {dest.activitiesSummary}
                   </p>
                 </div>
@@ -323,7 +323,7 @@ export function ActivitiesSection() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="ace-h2-white">Explore by Activity</h2>
-            <p className="mt-2 text-[15.5px] text-white/85">
+            <p className="mt-2 text-[0.9688rem] text-white/85">
               Treks, climbs, tours and festivals. Choose how you want to experience the Himalayas.
             </p>
           </div>
@@ -360,7 +360,7 @@ export function ActivitiesSection() {
                   setProgress(25);
                   railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                 }}
-                className={`rounded-full px-5 py-2 text-[13.5px] font-semibold transition-colors ${
+                className={`rounded-full px-5 py-2 text-[0.8438rem] font-semibold transition-colors ${
                   active
                     ? "bg-[#D98216] text-white shadow-md"
                     : "border border-white/25 bg-white/12 text-white hover:bg-white/20"
@@ -378,7 +378,7 @@ export function ActivitiesSection() {
             <Link
               key={act.slug}
               href={`/${act.slug}/`}
-              className="group w-[272px] shrink-0 snap-start"
+              className="group w-[306px] shrink-0 snap-start"
             >
               <div className="aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-white/20 bg-[#173560] shadow-lg">
                 <img
@@ -388,10 +388,10 @@ export function ActivitiesSection() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <h3 className="mt-3 text-[16px] font-semibold text-white group-hover:text-[#f5b452]">
+              <h3 className="mt-3 text-[1rem] font-semibold text-white group-hover:text-[#f5b452]">
                 {act.shortTitle}
               </h3>
-              <p className="mt-0.5 text-[13px] text-white/75">
+              <p className="mt-0.5 text-[0.8125rem] text-white/75">
                 {act.country} · {act.tripCount} {act.tripCount === 1 ? "trip" : "trips"}
               </p>
             </Link>
@@ -422,11 +422,11 @@ export function EbcComparisonSection() {
       <div className="ace-wrap">
         <p className="ace-eyebrow">EVEREST BASE CAMP</p>
         <h2 className="ace-h2-white">Everest Base Camp Popular Options</h2>
-        <p className="mt-2 max-w-[680px] text-[15.5px] text-white/80">
+        <p className="mt-2 max-w-[680px] text-[0.9688rem] text-white/80">
           Explore the most popular Everest Base Camp trek options and choose the one that matches
           your pace, comfort and adventure goals.
         </p>
-        <p className="mt-2 text-[12.5px] font-semibold text-[#f5b452] lg:hidden">
+        <p className="mt-2 text-[0.7813rem] font-semibold text-[#f5b452] lg:hidden">
           Swipe to compare the options →
         </p>
 
@@ -434,7 +434,7 @@ export function EbcComparisonSection() {
           {EBC_POPULAR_OPTIONS.map((opt) => (
             <div
               key={opt.slug}
-              className="flex w-[312px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/20 bg-[#FAF9F6] text-[#173560] shadow-xl lg:w-auto"
+              className="flex w-[344px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] border border-white/20 bg-[#FAF9F6] text-[#173560] shadow-xl lg:w-auto"
             >
               <div>
                 <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#0f2647]">
@@ -445,7 +445,7 @@ export function EbcComparisonSection() {
                     className="h-full w-full object-cover"
                   />
                   {opt.badge && (
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#D98216] px-3 py-1 text-[12px] font-bold text-white shadow-xs">
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#D98216] px-3 py-1 text-[0.75rem] font-bold text-white shadow-xs">
                       <CardAwardRibbonIcon className="h-4 w-4" />
                       {opt.badge}
                     </span>
@@ -454,39 +454,39 @@ export function EbcComparisonSection() {
 
                 <div className="p-6 pb-5">
                   <span
-                    className={`inline-block rounded-full px-3 py-1 text-[12px] font-semibold ${
+                    className={`inline-block rounded-full px-3 py-1 text-[0.75rem] font-semibold ${
                       tierStyles[opt.tier] ?? "bg-white text-[#173560]"
                     }`}
                   >
                     {opt.tier}
                   </span>
 
-                  <h3 className="mt-3 text-[20px] font-bold leading-snug text-[#173560]">
+                  <h3 className="mt-3 text-[1.25rem] font-bold leading-snug text-[#173560]">
                     <Link href={`/trip/${opt.slug}/`} className="hover:text-[#0260a5] hover:underline">
                       {opt.title}
                     </Link>
                   </h3>
 
                   <div className="mt-3.5 flex items-center justify-between gap-2 pb-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[12.5px] font-semibold text-[#173560]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[0.7813rem] font-semibold text-[#173560]">
                       <CardCalendarIcon className="h-4 w-4 text-[#0260a5]" />
                       {opt.days} days
                     </span>
                     <div className="text-right">
-                      <span className="text-[12px] text-[#4b6584]">From </span>
-                      <span className="text-[18px] font-bold text-[#173560]">
+                      <span className="text-[0.75rem] text-[#4b6584]">From </span>
+                      <span className="text-[1.125rem] font-bold text-[#173560]">
                         USD {opt.priceUsd.toLocaleString()}
                       </span>
-                      <span className="text-[12px] text-[#4b6584]"> per person</span>
+                      <span className="text-[0.75rem] text-[#4b6584]"> per person</span>
                     </div>
                   </div>
 
-                  <p className="border-t border-[#e0dcd8] pt-4 text-[13.5px] leading-[1.6] text-[#2c4668]">
+                  <p className="border-t border-[#e0dcd8] pt-4 text-[0.8438rem] leading-[1.6] text-[#2c4668]">
                     <strong className="font-bold text-[#173560]">Best for:</strong> {opt.bestFor}
                   </p>
 
                   {/* Amber Check Circles & Soft Gray Minus Circles */}
-                  <ul className="mt-5 space-y-3 text-[13.5px]">
+                  <ul className="mt-5 space-y-3 text-[0.8438rem]">
                     {opt.features.map((feat) => (
                       <li key={feat.label} className="flex items-center gap-2.5">
                         {feat.included ? <EoIncludedIcon className="h-6 w-6 shrink-0" /> : <EoExcludedIcon className="h-6 w-6 shrink-0" />}
@@ -546,7 +546,7 @@ export function BestOfBhutanTibetSection() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="ace-h2-white">Best of Bhutan</h2>
-              <p className="mt-1.5 text-[15.5px] text-white/85">
+              <p className="mt-1.5 text-[0.9688rem] text-white/85">
                 Uncover extraordinary voyages with Bhutan&apos;s incredible adventures.
               </p>
             </div>
@@ -593,7 +593,7 @@ export function BestOfBhutanTibetSection() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="ace-h2-white">Best of Tibet</h2>
-              <p className="mt-1.5 text-[15.5px] text-white/85">
+              <p className="mt-1.5 text-[0.9688rem] text-white/85">
                 Step into a world of high-altitude wonders and sacred landscapes in Tibet.
               </p>
             </div>
@@ -639,14 +639,14 @@ export function BestOfBhutanTibetSection() {
   );
 }
 
-/* Section 10: FAQ (#173560 Deep Navy + Crisp White Accordion Card) */
+/* Section 10: FAQ (#173560 Deep Navy + #0B3150 Accordion Card) */
 export function FaqSection() {
   return (
     <section className="w-full bg-[#173560] py-16 text-white lg:py-22">
       <div className="ace-wrap-880">
         <p className="ace-eyebrow">FAQ</p>
         <h2 className="ace-h2-white">Frequently Asked Questions by Travelers</h2>
-        <p className="mt-2.5 text-[15.5px] text-white/80">
+        <p className="mt-2.5 text-[0.9688rem] text-white/80">
           Booking, safety, fitness, water, insurance and more. Can&apos;t find your answer?{" "}
           <a
             href="#sx"
@@ -657,21 +657,21 @@ export function FaqSection() {
           .
         </p>
 
-        <div className="mt-9 divide-y divide-[#d4e2f0] rounded-[20px] bg-white px-6 py-2 text-[#173560] shadow-xl sm:px-9">
+        <div className="mt-9 divide-y divide-white/15 rounded-[20px] border border-white/15 bg-[#0B3150] px-6 py-2 text-white shadow-xl sm:px-9">
           {HOMEPAGE_FAQS.map((faq) => (
             <details key={faq.question} className="group py-5">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-[17px] font-semibold text-[#173560] sm:text-[18px]">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 text-[1.0625rem] font-semibold text-white sm:text-[1.125rem]">
                 <h3>{faq.question}</h3>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-6 w-6 shrink-0 text-[#0260a5] transition-transform duration-200 group-open:rotate-45 group-open:text-[#D98216]">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" className="h-6 w-6 shrink-0 text-white/80 transition-transform duration-200 group-open:rotate-45 group-open:text-[#D98216]">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </summary>
-              <div className="mt-3 pr-8 text-[15px] leading-relaxed text-[#2c4668]">
+              <div className="mt-3 pr-8 text-[0.9375rem] leading-relaxed text-white/80">
                 <p>{faq.answer}</p>
                 {faq.linkHref && faq.linkText && (
                   <Link
                     href={faq.linkHref}
-                    className="mt-2 inline-flex items-center gap-1 border-b-2 border-[#D98216] pb-0.5 text-[14px] font-bold text-[#173560] hover:text-[#0260a5]"
+                    className="mt-2 inline-flex items-center gap-1 border-b-2 border-[#D98216] pb-0.5 text-[0.875rem] font-bold text-white hover:text-[#f5b452]"
                   >
                     {faq.linkText} <ExactArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
@@ -711,10 +711,10 @@ export function SpeakExpertSection() {
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             {/* Left Centered Copy + Amber Calendar Pill Button */}
             <div className="flex flex-col items-center text-center">
-              <h2 className="text-[24px] font-bold tracking-tight text-[#173560]">
+              <h2 className="text-[1.5rem] font-bold tracking-tight text-[#173560]">
                 Speak to an Expert
               </h2>
-              <p className="mt-2.5 max-w-[380px] text-[14.5px] leading-[1.6] text-[#4b6584]">
+              <p className="mt-2.5 max-w-[380px] text-[0.9063rem] leading-[1.6] text-[#4b6584]">
                 Need assistance with your booking? Our experts from various countries are here to
                 help. Feel free to reach out with any questions or concerns.
               </p>
@@ -742,8 +742,8 @@ export function SpeakExpertSection() {
                       onClick={() => setSelectedIdx(idx)}
                       className={`relative flex items-center justify-center rounded-full font-bold text-white transition-all ${
                         isSelected
-                          ? "z-20 h-[108px] w-[108px] text-[24px] ring-[4px] ring-[#D98216] shadow-xl sm:h-[120px] sm:w-[120px]"
-                          : "z-10 h-[66px] w-[66px] text-[15px] ring-2 ring-white opacity-90 hover:z-20 hover:scale-105 sm:h-[78px] sm:w-[78px]"
+                          ? "z-20 h-[108px] w-[108px] text-[1.5rem] ring-[4px] ring-[#D98216] shadow-xl sm:h-[120px] sm:w-[120px]"
+                          : "z-10 h-[66px] w-[66px] text-[0.9375rem] ring-2 ring-white opacity-90 hover:z-20 hover:scale-105 sm:h-[78px] sm:w-[78px]"
                       }`}
                       style={{ backgroundColor: rep.accentBg }}
                     >
@@ -754,13 +754,13 @@ export function SpeakExpertSection() {
               </div>
 
               <div className="mt-5 text-center">
-                <div className="inline-flex items-center gap-2 text-[15px] text-[#173560]">
+                <div className="inline-flex items-center gap-2 text-[0.9375rem] text-[#173560]">
                   <strong className="font-bold">{activeExpert.name}</strong>
                   <span className="text-[#4b6584]">·</span>
                   <span>{activeExpert.country}</span>
                   <FlagIcon code={activeExpert.countryCode} className="h-3.5 w-5" />
                 </div>
-                <p className="mt-1 text-[14.5px] text-[#4b6584]">
+                <p className="mt-1 text-[0.9063rem] text-[#4b6584]">
                   {activeExpert.channel}:{" "}
                   <a
                     href={activeExpert.href}
@@ -828,7 +828,7 @@ export function CommunitySection() {
           <div>
             <p className="ace-eyebrow">COMMUNITY SUPPORT</p>
             <h2 className="ace-h2-sm-white">Giving back through Sambhav Nepal</h2>
-            <p className="mt-3 text-[15px] leading-[1.7] text-white/82">
+            <p className="mt-3 text-[0.9375rem] leading-[1.7] text-white/82">
               Himalaya Trekking Team supports the communities that make tourism in Nepal possible. Since
               2007, we have partnered with{" "}
               <a
@@ -853,7 +853,7 @@ export function CommunitySection() {
               </a>
               <Link
                 href="/voluntourism-in-nepal/"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-[0.875rem] font-semibold text-white transition-colors hover:bg-white/20"
               >
                 Community volunteer programs <ExactArrowRightIcon className="h-4 w-4" />
               </Link>
@@ -887,7 +887,7 @@ export function CommunitySection() {
               <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D98216] text-white shadow-sm">
                 <CmnImpactIcon index={idx} className="h-[22px] w-[22px]" />
               </span>
-              <p className="text-[14.5px] leading-[1.6] text-white/80">{content}</p>
+              <p className="text-[0.9063rem] leading-[1.6] text-white/80">{content}</p>
             </div>
           ))}
         </div>
@@ -905,7 +905,7 @@ export function CommunitySection() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[14px] font-semibold">{photos[lightboxIdx].title}</p>
+              <p className="text-[0.875rem] font-semibold">{photos[lightboxIdx].title}</p>
               <button
                 type="button"
                 aria-label="Close photo"
@@ -939,7 +939,7 @@ export function BlogSection() {
           <h2 className="ace-h2-white">Blog from the Himalayas</h2>
           <Link
             href="/blog/"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#173560] shadow-md transition-colors hover:bg-[#edf4fb]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[0.875rem] font-semibold text-[#173560] shadow-md transition-colors hover:bg-[#edf4fb]"
           >
             View all blogs
             <ExactArrowRightIcon className="h-4 w-4 text-[#D98216]" />
@@ -950,7 +950,7 @@ export function BlogSection() {
           {/* Left Featured Overlay Card with Amber Category Pill */}
           <Link
             href={`/${featured.slug}/`}
-            className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[20px] border border-white/20 bg-[#173560] p-7 shadow-xl lg:min-h-[500px]"
+            className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[20px] border border-white/20 bg-[#173560] p-7 shadow-xl lg:min-h-[540px]"
           >
             <img
               src={assetPath(featured.image)}
@@ -966,10 +966,10 @@ export function BlogSection() {
               }}
             />
             <div className="relative z-10">
-              <span className="inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[12px] font-bold text-white">
+              <span className="inline-block rounded-full bg-[#D98216] px-3.5 py-1 text-[0.75rem] font-bold text-white">
                 {featured.categoryName}
               </span>
-              <h3 className="mt-3 text-[24px] font-bold leading-snug text-white lg:text-[28px]">
+              <h3 className="mt-3 text-[1.5rem] font-bold leading-snug text-white lg:text-[1.75rem]">
                 {featured.title}
               </h3>
             </div>
@@ -981,7 +981,7 @@ export function BlogSection() {
               <Link
                 key={post.slug}
                 href={`/${post.slug}/`}
-                className="group grid grid-cols-[140px_1fr] items-center gap-4 rounded-[16px] border border-white/25 bg-[#FAF9F6] p-3.5 text-[#173560] shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[196px_1fr]"
+                className="group grid grid-cols-[150px_1fr] items-center gap-4 rounded-[16px] border border-white/25 bg-[#FAF9F6] p-3.5 text-[#173560] shadow-lg transition-all hover:border-[#D98216] hover:shadow-xl sm:grid-cols-[220px_1fr]"
               >
                 <div className="aspect-[3/2] overflow-hidden rounded-[12px] bg-[#173560]">
                   <img
@@ -992,10 +992,10 @@ export function BlogSection() {
                   />
                 </div>
                 <div className="pr-2">
-                  <span className="inline-block rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#0260a5]">
+                  <span className="inline-block rounded-full border border-[#dedad6] bg-white px-3 py-1 text-[0.7188rem] font-semibold text-[#0260a5]">
                     {post.categoryName}
                   </span>
-                  <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5] group-hover:underline">
+                  <h3 className="mt-2.5 text-[1rem] font-bold leading-snug text-[#173560] group-hover:text-[#0260a5] group-hover:underline">
                     {post.title}
                   </h3>
                 </div>

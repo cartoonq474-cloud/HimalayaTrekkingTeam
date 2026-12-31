@@ -27,9 +27,11 @@ export function Header() {
   const [selectedRepId, setSelectedRepId] = useState(REPRESENTATIVES[0].id);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  const [navHidden, setNavHidden] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const lastScrollYRef = useRef(0);
 
   const selectedRep = useMemo(
     () => REPRESENTATIVES.find((r) => r.id === selectedRepId) ?? REPRESENTATIVES[0],
@@ -90,6 +92,47 @@ export function Header() {
     };
   }, [mobileOpen, searchOpen]);
 
+  const overlayActive = Boolean(openMenuKey || searchOpen || repOpen || mobileOpen);
+
+  useEffect(() => {
+    if (overlayActive) {
+      setNavHidden(false);
+    }
+  }, [overlayActive]);
+
+  useEffect(() => {
+    lastScrollYRef.current = Math.max(window.scrollY, 0);
+
+    const onScroll = () => {
+      const currentY = Math.max(window.scrollY, 0);
+      if (overlayActive || currentY <= 80) {
+        setNavHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (Math.abs(delta) < 8) return;
+
+      setNavHidden(delta > 0);
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlayActive]);
+
+  useEffect(() => {
+    if (navHidden) {
+      document.documentElement.dataset.navHidden = "true";
+    } else {
+      delete document.documentElement.dataset.navHidden;
+    }
+    return () => {
+      delete document.documentElement.dataset.navHidden;
+    };
+  }, [navHidden]);
+
   const handleToggleMenu = (key: string) => {
     if (openMenuKey === key) {
       setOpenMenuKey(null);
@@ -111,9 +154,11 @@ export function Header() {
       <header
         ref={headerRef}
         id="hdr"
-        className="relative z-40 h-[76px] w-full border-b border-white/15 bg-[#173560] text-white shadow-md lg:h-[88px]"
+        className={`sticky top-0 z-40 h-[3.75rem] w-full border-b border-white/15 bg-[#173560] text-white shadow-md transition-transform duration-300 ease-in-out lg:h-[4rem] ${
+          navHidden ? "-translate-y-full" : "translate-y-0"
+        }`}
       >
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-[clamp(20px,4vw,72px)]">
+        <div className="mx-auto flex h-full w-full max-w-[1560px] items-center justify-between px-4 sm:px-6 lg:px-[clamp(20px,3.5vw,60px)]">
           {/* Left: Ace Logo */}
           <Link
             href="/"
@@ -121,7 +166,7 @@ export function Header() {
             className="flex shrink-0 items-center"
             onClick={() => setOpenMenuKey(null)}
           >
-            <AceLogo className="h-[44px] w-auto lg:h-[52px]" />
+            <AceLogo className="h-[2.625rem] w-auto lg:h-[3rem]" />
           </Link>
 
           {/* Center: Desktop Nav */}
@@ -135,7 +180,7 @@ export function Header() {
                   aria-haspopup="true"
                   aria-expanded={isOpen}
                   onClick={() => handleToggleMenu(menu.key)}
-                  className={`inline-flex h-12 items-center gap-1.5 rounded-[8px] px-4 text-[15px] font-semibold transition-colors ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-[8px] px-3.5 text-[0.9375rem] font-semibold transition-colors ${
                     isOpen
                       ? "bg-[#0f2647] text-[#f5b452]"
                       : "text-white hover:bg-[#0f2647]"
@@ -153,7 +198,7 @@ export function Header() {
           </nav>
 
           {/* Right: Desktop Tools */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <button
               type="button"
               aria-label="Search trips"
@@ -162,7 +207,7 @@ export function Header() {
                 setRepOpen(false);
                 setSearchOpen(true);
               }}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-[#0f2647]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-[#0f2647]"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -173,24 +218,24 @@ export function Header() {
                 href={selectedRep.href}
                 target={selectedRep.channel === "WhatsApp" ? "_blank" : undefined}
                 rel={selectedRep.channel === "WhatsApp" ? "noopener noreferrer" : undefined}
-                className="flex items-center gap-2.5 rounded-l-[10px] px-3.5 py-2 transition-colors hover:bg-[#1e4378]"
+                className="flex items-center gap-2 rounded-l-[10px] px-3 py-1.5 transition-colors hover:bg-[#1e4378]"
               >
                 {selectedRep.channel === "WhatsApp" ? (
-                  <WhatsAppIcon className="h-6 w-6 shrink-0" />
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 ) : (
-                  <Phone className="h-5 w-5 shrink-0 text-[#D98216]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#D98216]" />
                 )}
                 <div className="leading-tight">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">
+                  <span className="block text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/70">
                     {selectedRep.channel}
                   </span>
-                  <span className="block text-[14px] font-bold tracking-tight text-white">
+                  <span className="block text-[0.875rem] font-bold tracking-tight text-white">
                     {selectedRep.phoneDisplay}
                   </span>
                 </div>
               </a>
 
-              <div className="h-7 w-[1px] bg-white/15" />
+              <div className="h-6 w-[1px] bg-white/15" />
 
               <button
                 type="button"
@@ -200,7 +245,7 @@ export function Header() {
                   setRepOpen((prev) => !prev);
                   setOpenMenuKey(null);
                 }}
-                className="flex items-center gap-1.5 rounded-r-[10px] px-3 py-2.5 transition-colors hover:bg-[#1e4378]"
+                className="flex items-center gap-1.5 rounded-r-[10px] px-2.5 py-2 transition-colors hover:bg-[#1e4378]"
               >
                 <FlagIcon code={selectedRep.countryCode} className="h-4 w-5" />
                 <ChevronDown
@@ -217,7 +262,7 @@ export function Header() {
                   aria-label="Worldwide representatives"
                   className="absolute right-0 top-[calc(100%+10px)] z-50 w-[320px] rounded-2xl border border-[#e3e3e3] bg-white p-3 text-[#0d0d0d] shadow-2xl"
                 >
-                  <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
+                  <p className="px-2 pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                     Regional Travel Specialists
                   </p>
                   <ul className="space-y-1">
@@ -240,10 +285,10 @@ export function Header() {
                             >
                               <FlagIcon code={rep.countryCode} className="h-4 w-5 shrink-0" />
                               <div>
-                                <div className="text-[13px] font-semibold text-[#0d0d0d]">
+                                <div className="text-[0.8125rem] font-semibold text-[#0d0d0d]">
                                   {rep.country} · {rep.name}
                                 </div>
-                                <div className="text-[12px] text-[#6b6b6b]">
+                                <div className="text-[0.75rem] text-[#6b6b6b]">
                                   {rep.channel}: {rep.phoneDisplay}
                                 </div>
                               </div>
@@ -252,7 +297,7 @@ export function Header() {
                               href={rep.href}
                               target={rep.channel === "WhatsApp" ? "_blank" : undefined}
                               rel={rep.channel === "WhatsApp" ? "noopener noreferrer" : undefined}
-                              className="rounded-lg bg-[#edf4fb] px-2.5 py-1 text-[11px] font-semibold text-[#173560] hover:bg-[#D98216] hover:text-white"
+                              className="rounded-lg bg-[#edf4fb] px-2.5 py-1 text-[0.6875rem] font-semibold text-[#173560] hover:bg-[#D98216] hover:text-white"
                             >
                               {rep.channel}
                             </a>
@@ -261,7 +306,7 @@ export function Header() {
                       );
                     })}
                   </ul>
-                  <div className="mt-2.5 border-t border-[#e3e3e3] px-2 pt-2.5 text-[12px] text-[#6b6b6b]">
+                  <div className="mt-2.5 border-t border-[#e3e3e3] px-2 pt-2.5 text-[0.75rem] text-[#6b6b6b]">
                     Email us any time:{" "}
                     <a
                       href={`mailto:${SITE_INFO.email}`}
@@ -276,12 +321,12 @@ export function Header() {
           </div>
 
           {/* Mobile Right Tools (390px: Search, Green WhatsApp, Gold-bordered Burger) */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <button
               type="button"
               aria-label="Search trips"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white hover:bg-[#202020]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white hover:bg-[#202020]"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -290,16 +335,16 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl hover:bg-[#202020]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#202020]"
             >
-              <WhatsAppIcon className="h-6 w-6" />
+              <WhatsAppIcon className="h-5 w-5" />
             </a>
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D98216] bg-[#0f2647] text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D98216] bg-[#0f2647] text-white"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -310,9 +355,9 @@ export function Header() {
         {activeMenu && (
           <div
             id="panel"
-            className="absolute left-0 top-[87px] z-50 hidden w-full border-b border-[#e3e3e3] bg-white text-[#0d0d0d] shadow-2xl lg:block"
+            className="absolute left-0 top-full z-50 hidden w-full border-b border-[#e3e3e3] bg-white text-[#0d0d0d] shadow-2xl lg:block"
           >
-            <div className="mx-auto max-w-[1280px] px-10 py-8">
+            <div className="mx-auto max-w-[1440px] px-10 py-8">
               {activeMenu.type === "tabbed" ? (
                 <div className="grid grid-cols-[270px_1fr] gap-8">
                   {/* Left Tab Rail */}
@@ -321,13 +366,13 @@ export function Header() {
                       <Link
                         href={activeMenu.destHref}
                         onClick={() => setOpenMenuKey(null)}
-                        className="mb-3 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#6b6b6b] hover:text-[#0d0d0d]"
+                        className="mb-3 inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-[#6b6b6b] hover:text-[#0d0d0d]"
                       >
                         {activeMenu.destHeading}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     ) : (
-                      <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.16em] text-[#6b6b6b]">
+                      <p className="mb-3 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-[#6b6b6b]">
                         {activeMenu.destHeading}
                       </p>
                     )}
@@ -341,7 +386,7 @@ export function Header() {
                               type="button"
                               onMouseEnter={() => setActiveTabIdx(idx)}
                               onClick={() => setActiveTabIdx(idx)}
-                              className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[14px] font-semibold transition-colors ${
+                              className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[0.875rem] font-semibold transition-colors ${
                                 isActive
                                   ? "bg-[#f5f5f5] text-[#0d0d0d]"
                                   : "text-[#6b6b6b] hover:bg-[#f5f5f5] hover:text-[#0d0d0d]"
@@ -367,14 +412,14 @@ export function Header() {
                       return (
                         <>
                           <div className="mb-4 flex items-center justify-between border-b border-[#e3e3e3] pb-3">
-                            <h3 className="text-[16px] font-bold text-[#0d0d0d]">
+                            <h3 className="text-[1rem] font-bold text-[#0d0d0d]">
                               {currentTab.tabName}
                             </h3>
                             {currentTab.viewAllHref && currentTab.viewAllText && (
                               <Link
                                 href={currentTab.viewAllHref}
                                 onClick={() => setOpenMenuKey(null)}
-                                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1d4ed8] hover:underline"
+                                className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[#1d4ed8] hover:underline"
                               >
                                 {currentTab.viewAllText}
                                 <ArrowRight className="h-3.5 w-3.5" />
@@ -387,7 +432,7 @@ export function Header() {
                                 <Link
                                   href={trip.href}
                                   onClick={() => setOpenMenuKey(null)}
-                                  className="block rounded-md px-2 py-1.5 text-[13.5px] font-medium text-[#262622] transition-colors hover:bg-[#f5f5f5] hover:text-[#0d0d0d]"
+                                  className="block rounded-md px-2 py-1.5 text-[0.8438rem] font-medium text-[#262622] transition-colors hover:bg-[#f5f5f5] hover:text-[#0d0d0d]"
                                 >
                                   {trip.text}
                                 </Link>
@@ -404,7 +449,7 @@ export function Header() {
                 <div className="grid grid-cols-4 gap-8 py-2">
                   {activeMenu.cols.map((col) => (
                     <div key={col.heading}>
-                      <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.16em] text-[#6b6b6b]">
+                      <p className="mb-3 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-[#6b6b6b]">
                         {col.heading}
                       </p>
                       <ul className="space-y-2">
@@ -413,7 +458,7 @@ export function Header() {
                             <Link
                               href={item.href}
                               onClick={() => setOpenMenuKey(null)}
-                              className="block text-[14px] font-medium text-[#262622] transition-colors hover:text-[#1d4ed8]"
+                              className="block text-[0.875rem] font-medium text-[#262622] transition-colors hover:text-[#1d4ed8]"
                             >
                               {item.text}
                             </Link>
@@ -450,19 +495,19 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search treks, tours, expeditions"
-                className="w-full bg-transparent px-3 text-[16px] text-[#0d0d0d] placeholder:text-[#6b6b6b] focus:outline-none"
+                className="w-full bg-transparent px-3 text-[1rem] text-[#0d0d0d] placeholder:text-[#6b6b6b] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="rounded-md border border-[#e3e3e3] bg-[#f5f5f5] px-2 py-1 text-[11px] font-semibold text-[#6b6b6b] hover:text-[#0d0d0d]"
+                className="rounded-md border border-[#e3e3e3] bg-[#f5f5f5] px-2 py-1 text-[0.6875rem] font-semibold text-[#6b6b6b] hover:text-[#0d0d0d]"
               >
                 Esc
               </button>
             </form>
 
             <div className="max-h-[60vh] overflow-y-auto p-3">
-              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
+              <p className="px-3 pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                 {searchQuery.trim() ? `Matching trips (${searchResults.length})` : "Popular trips"}
               </p>
               {searchResults.length > 0 ? (
@@ -477,15 +522,15 @@ export function Header() {
                           className="flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors hover:bg-[#f5f5f5]"
                         >
                           <div>
-                            <span className="block text-[14px] font-semibold text-[#0d0d0d]">
+                            <span className="block text-[0.875rem] font-semibold text-[#0d0d0d]">
                               {trip.title} - {trip.days} {trip.days === 1 ? "Day" : "Days"}
                             </span>
-                            <span className="text-[12px] text-[#6b6b6b]">
+                            <span className="text-[0.75rem] text-[#6b6b6b]">
                               {trip.destination}
                               {trip.region ? ` · ${trip.region}` : ""}
                             </span>
                           </div>
-                          <span className="text-[13px] font-semibold text-[#16130a]">
+                          <span className="text-[0.8125rem] font-semibold text-[#16130a]">
                             {trip.priceUsd ? `USD ${trip.priceUsd.toLocaleString()}` : "Inquire"}
                           </span>
                         </Link>
@@ -494,7 +539,7 @@ export function Header() {
                   })}
                 </ul>
               ) : (
-                <div className="px-3 py-6 text-center text-[14px] text-[#6b6b6b]">
+                <div className="px-3 py-6 text-center text-[0.875rem] text-[#6b6b6b]">
                   No trips found for &ldquo;{searchQuery}&rdquo;.{" "}
                   <Link
                     href="/find-trips/"
@@ -510,7 +555,7 @@ export function Header() {
                 <Link
                   href={`/find-trips/${searchQuery.trim() ? `?q=${encodeURIComponent(searchQuery.trim())}` : ""}`}
                   onClick={() => setSearchOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1d4ed8] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[#1d4ed8] hover:underline"
                 >
                   Open full Trip Finder with filters
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -525,7 +570,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="drawer"
-          className="fixed inset-0 top-[76px] z-50 overflow-y-auto bg-[#173560] px-5 pb-10 pt-4 text-white lg:hidden"
+          className="fixed inset-0 top-[3.75rem] z-50 overflow-y-auto bg-[#173560] px-5 pb-10 pt-4 text-white lg:hidden"
         >
           <div className="divide-y divide-[#2b2b2b]">
             {HEADER_MENUS.map((menu) => {
@@ -535,7 +580,7 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setMobileAccordion(expanded ? null : menu.key)}
-                    className="flex w-full items-center justify-between py-2 text-left text-[17px] font-semibold text-white"
+                    className="flex w-full items-center justify-between py-2 text-left text-[1.0625rem] font-semibold text-white"
                   >
                     {menu.label}
                     <ChevronDown
@@ -552,7 +597,7 @@ export function Header() {
                             <Link
                               href={menu.destHref}
                               onClick={() => setMobileOpen(false)}
-                              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#f5b452]"
+                              className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-[#f5b452]"
                             >
                               Explore {menu.label} overview <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
@@ -560,14 +605,14 @@ export function Header() {
                           {menu.tabs.map((tab) => (
                             <div key={tab.tabName}>
                               <div className="mb-1.5 flex items-center justify-between">
-                                <span className="text-[12px] font-bold uppercase tracking-wider text-[#a8a59a]">
+                                <span className="text-[0.75rem] font-bold uppercase tracking-wider text-[#a8a59a]">
                                   {tab.tabName}
                                 </span>
                                 {tab.viewAllHref && (
                                   <Link
                                     href={tab.viewAllHref}
                                     onClick={() => setMobileOpen(false)}
-                                    className="text-[12px] font-semibold text-[#f5b452]"
+                                    className="text-[0.75rem] font-semibold text-[#f5b452]"
                                   >
                                     View all
                                   </Link>
@@ -579,7 +624,7 @@ export function Header() {
                                     <Link
                                       href={trip.href}
                                       onClick={() => setMobileOpen(false)}
-                                      className="block text-[14px] text-[#f5f3ec]/90"
+                                      className="block text-[0.875rem] text-[#f5f3ec]/90"
                                     >
                                       {trip.text}
                                     </Link>
@@ -592,7 +637,7 @@ export function Header() {
                       ) : (
                         menu.cols.map((col) => (
                           <div key={col.heading}>
-                            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#a8a59a]">
+                            <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#a8a59a]">
                               {col.heading}
                             </p>
                             <ul className="space-y-1.5">
@@ -601,7 +646,7 @@ export function Header() {
                                   <Link
                                     href={item.href}
                                     onClick={() => setMobileOpen(false)}
-                                    className="block text-[14px] text-[#f5f3ec]/90"
+                                    className="block text-[0.875rem] text-[#f5f3ec]/90"
                                   >
                                     {item.text}
                                   </Link>
@@ -630,7 +675,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-full border border-white/20 bg-[#173560] px-4 py-2 text-[13px] font-semibold text-white"
+                className="rounded-full border border-white/20 bg-[#173560] px-4 py-2 text-[0.8125rem] font-semibold text-white"
               >
                 {item.label}
               </Link>
@@ -647,15 +692,15 @@ export function Header() {
             >
               <WhatsAppIcon className="h-7 w-7" />
               <div>
-                <span className="block text-[11px] uppercase tracking-wider text-white/70">
+                <span className="block text-[0.6875rem] uppercase tracking-wider text-white/70">
                   WhatsApp · {selectedRep.name} ({selectedRep.country})
                 </span>
-                <span className="text-[15px] font-bold text-white">{selectedRep.phoneDisplay}</span>
+                <span className="text-[0.9375rem] font-bold text-white">{selectedRep.phoneDisplay}</span>
               </div>
             </a>
             <a
               href={`mailto:${SITE_INFO.email}`}
-              className="mt-3 flex items-center gap-2 border-t border-white/15 pt-3 text-[13px] text-white/80"
+              className="mt-3 flex items-center gap-2 border-t border-white/15 pt-3 text-[0.8125rem] text-white/80"
             >
               <Mail className="h-4 w-4 text-[#f5b452]" />
               {SITE_INFO.email}

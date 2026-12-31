@@ -107,36 +107,49 @@ export const SITE_INFO = {
       count: "3,765 reviews",
       rating: "5.0",
       href: "https://www.tripadvisor.com/Attraction_Review-g293890-d1957215-Reviews-Ace_the_Himalaya-Kathmandu_Kathmandu_Valley_Bagmati_Zone_Central_Region.html",
+      logo: "/images/platforms/tripadvisor.svg",
+      logoClass: "h-[24px] w-auto",
     },
     {
       name: "Google",
       count: "888 reviews",
       rating: "5.0",
       href: "https://g.page/r/Car__Z_bLuY8EBM/",
+      logo: "/images/platforms/google.svg",
+      logoClass: "h-[23px] w-auto translate-y-[1px]",
     },
     {
       name: "Trustpilot",
       count: "161 reviews",
       rating: "5.0",
       href: "https://www.trustpilot.com/review/himalayatrekkingteam.com",
+      logo: "/images/platforms/trustpilot.svg",
+      logoClass: "h-[24px] w-auto -translate-y-[1px]",
     },
     {
       name: "Bookmundi",
       count: "Recommended",
       rating: "5.0",
       href: "https://www.bookmundi.com/companies/ace-holidays-pvt-ltd/c108",
+      logo: "/images/platforms/bookmundi-white.png",
+      logoClass: "h-[15px] w-auto",
+      badgeStyle: "bookmundi" as const,
     },
     {
       name: "MyRealTrip",
       count: "Recommended",
       rating: "5.0",
       href: "https://www.myrealtrip.com/guides/105779",
+      logo: "/images/platforms/myrealtrip.svg",
+      logoClass: "h-[22px] w-auto translate-y-[1px]",
     },
     {
       name: "Exped Review",
       count: "59 reviews",
       rating: "5.0",
       href: "https://www.expedreview.com/guide/ace-the-himalaya",
+      logo: "/images/platforms/expedreview.png",
+      logoClass: "h-[32px] w-auto",
     },
   ],
   askAiLinks: [
@@ -246,17 +259,85 @@ export const REPRESENTATIVES: Representative[] = [
   },
 ];
 
-export const ASSOCIATIONS = [
-  { name: "Travelife Certified", subtitle: "Excellence in Sustainability" },
-  { name: "TAAN", subtitle: "Trekking Agencies' Association of Nepal" },
-  { name: "NMA", subtitle: "Nepal Mountaineering Association" },
-  { name: "ATTA", subtitle: "Adventure Travel Trade Association" },
-  { name: "KEEP", subtitle: "Kathmandu Environmental Education Project" },
-  { name: "PATA", subtitle: "Pacific Asia Travel Association" },
-  { name: "ATCF", subtitle: "Adventure Travel Conservation Fund" },
-  { name: "STI", subtitle: "Sustainable Travel International" },
-  { name: "Leave No Trace", subtitle: "Center for Outdoor Ethics" },
-  { name: "TAP", subtitle: "Travel Alliance Partners" },
+export interface AssociationItem {
+  name: string;
+  subtitle: string;
+  logo: string;
+  href: string;
+  logoClass: string;
+}
+
+export const ASSOCIATIONS: AssociationItem[] = [
+  {
+    name: "Travelife Certified",
+    subtitle: "Excellence in Sustainability",
+    logo: "/images/associations/travelife-certified.png",
+    href: "https://www.travelife.info/",
+    logoClass: "max-h-[46px] max-w-[146px]",
+  },
+  {
+    name: "TAAN",
+    subtitle: "Trekking Agencies' Association of Nepal",
+    logo: "/images/associations/taan.png",
+    href: "https://www.taan.org.np/",
+    logoClass: "max-h-[44px] max-w-[168px]",
+  },
+  {
+    name: "NMA",
+    subtitle: "Nepal Mountaineering Association",
+    logo: "/images/associations/nma.png",
+    href: "https://www.nepalmountaineering.org/",
+    logoClass: "max-h-[38px] max-w-[192px]",
+  },
+  {
+    name: "ATTA",
+    subtitle: "Adventure Travel Trade Association",
+    logo: "/images/associations/atta.svg",
+    href: "https://www.adventuretravel.biz/",
+    logoClass: "max-h-[42px] max-w-[180px]",
+  },
+  {
+    name: "KEEP",
+    subtitle: "Kathmandu Environmental Education Project",
+    logo: "/images/associations/keep.svg",
+    href: "https://keepnepal.org/",
+    logoClass: "max-h-[46px] max-w-[148px]",
+  },
+  {
+    name: "PATA",
+    subtitle: "Pacific Asia Travel Association",
+    logo: "/images/associations/pata.png",
+    href: "https://www.pata.org/",
+    logoClass: "max-h-[46px] max-w-[126px]",
+  },
+  {
+    name: "ATCF",
+    subtitle: "Adventure Travel Conservation Fund",
+    logo: "/images/associations/atcf.png",
+    href: "https://www.adventuretravelconservationfund.org/",
+    logoClass: "max-h-[48px] max-w-[100px]",
+  },
+  {
+    name: "STI",
+    subtitle: "Sustainable Travel International",
+    logo: "/images/associations/sti.png",
+    href: "https://sustainabletravel.org/",
+    logoClass: "max-h-[38px] max-w-[186px]",
+  },
+  {
+    name: "Leave No Trace",
+    subtitle: "Center for Outdoor Ethics",
+    logo: "/images/associations/leave-no-trace.png",
+    href: "https://lnt.org/",
+    logoClass: "max-h-[42px] max-w-[162px]",
+  },
+  {
+    name: "TAP",
+    subtitle: "Travel Alliance Partners",
+    logo: "/images/associations/tap.png",
+    href: "https://www.tapintotravel.com/",
+    logoClass: "max-h-[48px] max-w-[120px]",
+  },
 ];
 
 export const WHY_ACE_PILLARS = [

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function FindTripsPage() {
   return (
-    <Suspense fallback={<div className="ace-wrap py-16 text-[15px] text-[var(--muted)]">Loading trip finder...</div>}>
+    <Suspense fallback={<div className="ace-wrap py-16 text-[0.9375rem] text-[var(--muted)]">Loading trip finder...</div>}>
       <TripFinderClient />
     </Suspense>
   );

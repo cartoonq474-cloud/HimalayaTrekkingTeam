@@ -15,7 +15,7 @@ export function Breadcrumbs({
   return (
     <nav aria-label="Breadcrumb" className="mb-4 pt-6">
       <ol
-        className={`flex flex-wrap items-center gap-2 text-[13px] ${
+        className={`flex flex-wrap items-center gap-2 text-[0.8125rem] ${
           light ? "text-white/75" : "text-[#4b6584]"
         }`}
       >
