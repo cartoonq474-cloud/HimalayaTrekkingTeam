@@ -53,9 +53,9 @@ const SUBNAV_ITEMS = [
   { id: "tp-packing", label: "Packing List" },
   { id: "tp-map", label: "Trip Map" },
   { id: "tp-videosec", label: "Video" },
+  { id: "tp-reviews", label: "Reviews" },
   { id: "tp-faqs", label: "FAQs" },
   { id: "tp-good", label: "Good to Know" },
-  { id: "tp-reviews", label: "Reviews" },
 ];
 
 function InclusionHeadingIcon({ heading }: { heading: string }) {
@@ -1007,18 +1007,18 @@ export function TripDetailClient({ trip }: { trip: TripRecord }) {
               </button>
             </section>
 
-            {/* 8. Trip FAQs (#tp-faqs) */}
-            <TripFaqSection tripTitle={trip.title} baseFaqs={HOMEPAGE_FAQS} />
-
-            {/* 9. Good to Know (#tp-good) */}
-            <GoodToKnowSection tripTitle={trip.title} />
-
-            {/* 10. Reviews & Video Reviews (#tp-reviews & #tp-vreviews, Ace the Himalaya design) */}
+            {/* 8. Reviews & Video Reviews (#tp-reviews & #tp-vreviews, Ace the Himalaya design) */}
             <TripReviewsSection
               tripSlug={trip.slug}
               reviews={REVIEWS_DATA}
               videoReviews={VIDEO_REVIEWS}
             />
+
+            {/* 9. Trip FAQs (#tp-faqs) */}
+            <TripFaqSection tripTitle={trip.title} baseFaqs={HOMEPAGE_FAQS} />
+
+            {/* 10. Good to Know (#tp-good) */}
+            <GoodToKnowSection tripTitle={trip.title} />
           </div>
 
           {/* RIGHT STICKY BOOKING SIDEBAR (aside.tp-side, 420px) */}
